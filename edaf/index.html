@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edaf — турецкая кухня с доставкой у Киевского вокзала</title>
+<meta name="description" content="Кебабы, мезе, пиде, турецкие завтраки и баклава с доставкой в радиусе 3 км от ТЦ «Европейский»: Дорогомилово, Москва-Сити, Пресня, Арбат, Хамовники. Ежедневно 8:00–23:00.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E4252A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E4252A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='white'%3Ee%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span id="openState"><b>Доставляем ежедневно 8:00–23:00</b></span>
+    <span>3&nbsp;км от ТЦ «Европейский»</span>
+    <span>Заказ от <b>2&nbsp;000&nbsp;₽</b></span>
+    <span>Доставка бесплатно от <b>4&nbsp;000&nbsp;₽</b></span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="edaf — на главную"><b>edaf</b><span>турецкая кухня с доставкой</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#menu">Меню</a>
+      <a href="#promo">Акции</a>
+      <a href="#delivery">Доставка и оплата</a>
+      <a href="#about">О кухне</a>
+    </nav>
+    <div class="spacer"></div>
+    <span class="status" id="statusPill">Открыто до 23:00</span>
+    <a class="phone" href="tel:+74950000000">+7 (495) 000-00-00</a>
+    <button class="cart-btn" type="button" data-open-cart aria-label="Открыть корзину">
+      Корзина <span class="sum" data-cart-sum></span><span class="count" data-cart-count>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Тёмная кухня у м. Киевская</span>
+        <h1>Кебаб, мезе и баклава — <em>горячими</em> к&nbsp;вашей двери</h1>
+        <p class="lead">Готовим только на доставку, поэтому каждое блюдо — под ваш заказ. Привозим в радиусе 3&nbsp;км: Дорогомилово, Москва-Сити, Пресня, Арбат, Хамовники.</p>
+        <div class="actions">
+          <a class="btn btn-red" href="#menu">Выбрать блюда</a>
+          <a class="btn btn-line" href="#delivery">Зона доставки</a>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>8:00–23:00</b><span>без выходных</span></div>
+          <div class="fact"><b>от 2&nbsp;000&nbsp;₽</b><span>минимальный заказ</span></div>
+          <div class="fact"><b>0&nbsp;₽</b><span>доставка от 4&nbsp;000&nbsp;₽</span></div>
+        </div>
+      </div>
+      <div class="collage">
+        <img src="assets/img/kahvalti-lg.webp" alt="Турецкий завтрак: сыры, менемен, маслины, мёд и симиты" width="1200" height="900">
+        <img src="assets/img/adana.webp" alt="Адана-кебаб с печёными томатами" width="800" height="600">
+        <img src="assets/img/burma.webp" alt="Бурма с фисташкой" width="800" height="600">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="promo" style="padding-top:24px">
+    <div class="wrap">
+      <div class="section-head"><h2>Акции</h2></div>
+      <div class="promos">
+        <article class="promo red">
+          <span class="tag">8:00–12:00</span>
+          <h3>Завтрак — и турецкий чай в подарок</h3>
+          <p>Добавьте любой завтрак, чай положим сами.</p>
+          <a class="btn btn-white" href="#cat-breakfast">К завтракам</a>
+          <img src="assets/img/kahvalti.webp" alt="" loading="lazy">
+        </article>
+        <article class="promo green">
+          <span class="tag">Будни 12:00–16:00</span>
+          <h3>Обед в офис — 590&nbsp;₽</h3>
+          <p>Горячее, гарнир, салат и айран. Четыре обеда на отдел — уже минимальный заказ.</p>
+          <a class="btn btn-white" href="#cat-lunch">К обедам</a>
+          <img src="assets/img/obed_kofte.webp" alt="" loading="lazy">
+        </article>
+        <article class="promo saffron">
+          <span class="tag">−20%</span>
+          <h3>Сет мезе на компанию за 1&nbsp;690&nbsp;₽</h3>
+          <p>Пять закусок и лаваш на 3–4 человек вместо 2&nbsp;110&nbsp;₽.</p>
+          <button class="btn btn-white" type="button" data-add="meze">Добавить в корзину</button>
+          <img src="assets/img/meze.webp" alt="" loading="lazy">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <nav class="cats" id="menu" aria-label="Категории меню">
+    <div class="wrap" id="catNav"></div>
+  </nav>
+
+  <section aria-label="Меню">
+    <div class="wrap" id="menuRoot"></div>
+  </section>
+
+  <section class="section" id="delivery">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Доставка и оплата</h2>
+        <p>Мы тёмная кухня: зала и самовывоза нет, всё готовим на доставку.</p>
+      </div>
+      <div class="delivery">
+        <div class="map">
+          <img src="https://static-maps.yandex.ru/1.x/?ll=37.56617,55.74456&amp;z=12&amp;size=650,450&amp;l=map&amp;lang=ru_RU&amp;pt=37.56617,55.74456,pm2rdl&amp;pl=c:E4252AFF,f:E4252A1F,w:4,37.61405,55.74456,37.61364,55.74808,37.61242,55.75154,37.61040,55.75487,37.60763,55.75803,37.60415,55.76097,37.60002,55.76362,37.59532,55.76594,37.59011,55.76790,37.58449,55.76946,37.57856,55.77059,37.57242,55.77128,37.56617,55.77151,37.55992,55.77128,37.55378,55.77059,37.54785,55.76946,37.54223,55.76790,37.53702,55.76594,37.53232,55.76362,37.52819,55.76097,37.52471,55.75803,37.52194,55.75487,37.51992,55.75154,37.51870,55.74808,37.51829,55.74456,37.51870,55.74104,37.51992,55.73758,37.52194,55.73425,37.52471,55.73109,37.52819,55.72815,37.53232,55.72550,37.53702,55.72318,37.54223,55.72122,37.54785,55.71966,37.55378,55.71853,37.55992,55.71784,37.56617,55.71761,37.57242,55.71784,37.57856,55.71853,37.58449,55.71966,37.59011,55.72122,37.59532,55.72318,37.60002,55.72550,37.60415,55.72815,37.60763,55.73109,37.61040,55.73425,37.61242,55.73758,37.61364,55.74104,37.61405,55.74456" alt="Карта: зона доставки — круг радиусом 3&nbsp;км вокруг ТЦ «Европейский»" width="650" height="450" loading="lazy">
+          <a href="https://yandex.ru/maps/?ll=37.56617%2C55.74456&amp;z=13&amp;pt=37.56617%2C55.74456" target="_blank" rel="noopener">Открыть на Яндекс Картах →</a>
+        </div>
+        <dl class="terms">
+          <div class="term"><dt>Зона</dt><dd><b>3&nbsp;км от ТЦ «Европейский»</b> (пл. Киевского Вокзала, 2): Дорогомилово, Москва-Сити, Пресня, Арбат, Хамовники, часть Якиманки</dd></div>
+          <div class="term"><dt>Время</dt><dd><b>Ежедневно 8:00–23:00.</b> Ночью можно оформить предзаказ на утро</dd></div>
+          <div class="term"><dt>Минимальный заказ</dt><dd><b>2&nbsp;000&nbsp;₽</b></dd></div>
+          <div class="term"><dt>Доставка</dt><dd><b>249&nbsp;₽,</b> от 4&nbsp;000&nbsp;₽ — бесплатно. Привозят курьеры Яндекс Еды и Достависты</dd></div>
+          <div class="term"><dt>Оплата</dt><dd><b>Онлайн при заказе:</b> Яндекс Пэй, банковская карта или СБП. Чек придёт на почту или в SMS</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head"><h2>Что такое тёмная кухня</h2></div>
+      <div class="about">
+        <div><b>Только доставка</b><p>Без зала и официантов: вся команда работает на ваш заказ, а не на гостей у окна.</p></div>
+        <div><b>Готовим после заказа</b><p>Не держим блюда на витрине. Кебаб жарим, когда вы нажали «Оплатить».</p></div>
+        <div><b>Упаковка, которая доезжает</b><p>Мезе — в отдельных контейнерах, хлеб и лаваш — отдельно, чтобы не размокли.</p></div>
+      </div>
+      <div class="section-head" style="margin-top:44px"><h2>Мы на площадках</h2></div>
+      <div class="platforms">
+        <span class="platform">Яндекс Еда <i>скоро</i></span>
+        <span class="platform">Яндекс Карты · отзывы <i>скоро</i></span>
+        <span class="platform">2ГИС <i>скоро</i></span>
+        <span class="platform">ВКонтакте <i>скоро</i></span>
+        <span class="platform">Telegram <i>скоро</i></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#top"><b>edaf</b><span>турецкая кухня с доставкой</span></a>
+        <p style="margin-top:14px">Готовим на доставку у м. Киевская.<br>Ежедневно 8:00–23:00.</p>
+      </div>
+      <div>
+        <h5>Меню</h5>
+        <ul id="footCats"></ul>
+      </div>
+      <div>
+        <h5>Покупателям</h5>
+        <ul>
+          <li><a href="#delivery">Доставка и оплата</a></li>
+          <li><a href="#promo">Акции</a></li>
+          <li><a href="policy.html">Политика конфиденциальности</a></li>
+          <li><a href="policy.html#offer">Публичная оферта</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Контакты</h5>
+        <ul>
+          <li><a href="tel:+74950000000">+7 (495) 000-00-00</a></li>
+          <li><a href="mailto:hello@edaf.ru">hello@edaf.ru</a></li>
+          <li style="opacity:.6">Скоро: вакансии, блог</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>ООО «Название» · ИНН 0000000000 · ОГРН 0000000000000</span>
+      <span><a href="credits.html">Фото: Wikimedia Commons</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Корзина -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Корзина" aria-hidden="true">
+  <header><h3>Корзина</h3><button class="x" type="button" data-close-cart aria-label="Закрыть корзину">×</button></header>
+  <div class="lines" id="cartLines"></div>
+  <div class="summary" id="cartSummary"></div>
+</aside>
+
+<!-- Оформление заказа -->
+<div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="sheet" id="sheet">
+    <form id="coForm" novalidate>
+      <div class="close-row"><button class="x" type="button" data-close-co aria-label="Закрыть">×</button></div>
+      <h3 id="coTitle">Оформление заказа</h3>
+      <p class="sub">Доставляем в радиусе 3&nbsp;км от ТЦ «Европейский». Оплата онлайн при заказе.</p>
+
+      <fieldset>
+        <legend>Контакты</legend>
+        <div class="fields">
+          <div class="f"><label for="fName">Имя</label><input id="fName" name="name" autocomplete="given-name" required><span class="err">Как к вам обращаться?</span></div>
+          <div class="f"><label for="fPhone">Телефон</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required><span class="err">Нужен номер для курьера</span></div>
+          <div class="f full"><label for="fEmail">Почта для чека <span style="font-weight:500">(необязательно)</span></label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="Иначе пришлём чек в SMS"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Адрес</legend>
+        <div class="fields">
+          <div class="f full"><label for="fStreet">Улица и дом</label><input id="fStreet" name="street" autocomplete="street-address" placeholder="Например, Кутузовский проспект, 2/1" required><span class="err">Укажите улицу и дом</span></div>
+          <div class="f one"><label for="fFlat">Кв./офис</label><input id="fFlat" name="flat"></div>
+          <div class="f one"><label for="fEntr">Подъезд</label><input id="fEntr" name="entrance" inputmode="numeric"></div>
+          <div class="f one"><label for="fFloor">Этаж</label><input id="fFloor" name="floor" inputmode="numeric"></div>
+          <div class="f one"><label for="fCode">Домофон</label><input id="fCode" name="code"></div>
+          <p class="hint">В рабочей версии адрес будет подсказываться, а зона доставки проверяться автоматически через Яндекс Карты.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Когда привезти</legend>
+        <div class="choices two">
+          <label class="choice"><input type="radio" name="when" value="asap" id="whenAsap" checked><span>Как можно скорее<small id="asapNote">Начнём готовить сразу после оплаты</small></span></label>
+          <label class="choice"><input type="radio" name="when" value="time" id="whenTime"><span>Ко времени<small>Выберите слот ниже</small></span></label>
+        </div>
+        <div class="fields" style="margin-top:10px">
+          <div class="f"><label for="fSlot">Время</label><select id="fSlot" name="slot"></select></div>
+          <div class="f"><label for="fCutlery">Приборы</label><select id="fCutlery" name="cutlery"><option>Не нужны</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          <div class="f full"><label for="fComment">Комментарий</label><textarea id="fComment" name="comment" rows="2" placeholder="Например, позвонить за 5 минут"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Оплата</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="pay" value="yapay" checked><span>Яндекс Пэй<small>Сплит и кешбэк</small></span></label>
+          <label class="choice"><input type="radio" name="pay" value="card"><span>Картой онлайн<small>Мир, Visa, Mastercard</small></span></label>
+          <label class="choice"><input type="radio" name="pay" value="sbp"><span>СБП<small>По QR или в приложении банка</small></span></label>
+        </div>
+      </fieldset>
+
+      <label class="consent" id="consentRow"><input type="checkbox" id="fConsent" required><span>Соглашаюсь на обработку персональных данных по <a href="policy.html" target="_blank">политике конфиденциальности</a> и принимаю <a href="policy.html#offer" target="_blank">оферту</a></span></label>
+    </form>
+    <div class="aside">
+      <h4>Ваш заказ</h4>
+      <ul id="coList"></ul>
+      <div class="row" style="margin-top:12px"><span>Товары</span><span id="coGoods"></span></div>
+      <div class="row"><span>Доставка</span><span id="coDelivery"></span></div>
+      <div class="row total"><span>Итого</span><span id="coTotal"></span></div>
+      <button class="btn btn-red" type="submit" form="coForm" id="payBtn">Оплатить</button>
+      <p class="secure">Оплата через защищённую страницу банка. Мы не храним данные карт.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mbar"><button type="button" data-open-cart><span>Корзина · <span data-cart-count>0</span></span><span data-cart-sum></span></button></div>
+<div class="demo-pill">Демо-версия · <a href="credits.html">фото</a></div>
+
+<script src="assets/menu.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
