@@ -1,7 +1,18 @@
-/* edaf — меню, корзина и оформление заказа (демо: без реальной оплаты и отправки). */
+/* edaf — меню, корзина и оформление заказа.
+   Меню — assets/menu.json (его же читает сервер для пересчёта цен).
+   Заказы — на бэкенд window.EDAF_API (Yandex Cloud); если адрес не задан, работает как демо. */
 (function () {
   'use strict';
-  const { settings: S, categories: CATS, items: ITEMS } = window.EDAF;
+  const API = (window.EDAF_API || '').replace(/\/$/, '');
+  fetch('assets/menu.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(start)
+    .catch(() => {
+      document.getElementById('menuRoot').innerHTML = '<p class="menu-cat">Меню не загрузилось. Обновите страницу, пожалуйста.</p>';
+    });
+
+  function start(DATA) {
+  const { settings: S, categories: CATS, items: ITEMS } = DATA;
   const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -206,16 +217,66 @@
     if (!ok) return;
 
     const t = totals();
-    const num = 'E-' + (1000 + Math.floor(Math.random() * 9000));
     const when = $('#whenAsap').checked ? 'как можно скорее' : $('#fSlot').value.toLowerCase();
+    if (!API) return showDone('E-' + (1000 + Math.floor(Math.random() * 9000)), t, when, 'demo');
+
+    const f = $('#coForm');
+    const v = n => (f.elements[n] ? f.elements[n].value : '');
+    const payload = {
+      items: cart, name: v('name'), phone: v('phone'), email: v('email'), street: v('street'), flat: v('flat'),
+      entrance: v('entrance'), floor: v('floor'), code: v('code'), when: $('#whenAsap').checked ? 'asap' : 'time',
+      slot: v('slot'), cutlery: v('cutlery'), comment: v('comment'), pay: v('pay'), consent: $('#fConsent').checked, hp: v('hp')
+    };
+    const btn = $('#payBtn');
+    btn.disabled = true; btn.textContent = 'Отправляем заказ…'; $('#payErr').textContent = '';
+    fetch(API + '/order', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(payload) })
+      .then(r => r.json().catch(() => ({})).then(b => ({ ok: r.ok, b })))
+      .then(({ ok, b }) => {
+        if (!ok || !b.ok) throw new Error(b.error || 'Не удалось отправить заказ');
+        if (b.paymentUrl) { btn.textContent = 'Переходим к оплате…'; location.href = b.paymentUrl; return; }
+        showDone(b.orderId, t, when, b.demo ? 'nopay' : 'ok');
+      })
+      .catch(err => {
+        btn.disabled = false; btn.textContent = 'Оплатить ' + rub(t.total);
+        $('#payErr').textContent = err.message && err.message !== 'Failed to fetch' ? err.message : 'Нет связи с сервером. Попробуйте ещё раз';
+      });
+  }
+
+  function showDone(num, t, when, kind) {
+    const note = kind === 'demo'
+      ? '<b>Это демо-версия.</b> В рабочей версии здесь откроется оплата Яндекс Пэй, а после оплаты заказ сразу уйдёт владельцу в Telegram.'
+      : kind === 'nopay' ? '<b>Тестовый режим:</b> заказ ушёл на кухню в Telegram, онлайн-оплата подключается.' : '';
     $('#sheet').classList.add('is-done');
     $('#sheet').innerHTML = `<div class="done">
       <div class="ok" aria-hidden="true">✓</div>
       <h3>Заказ ${num} принят</h3>
-      <p>${rub(t.total)} · привезём ${when}. Курьер позвонит по номеру ${$('#fPhone').value}.</p>
-      <div class="demo-note"><b>Это демо-версия.</b> В рабочей версии здесь откроется оплата Яндекс Пэй, а после оплаты заказ сразу уйдёт владельцу в Telegram, на почту и в кассовую систему (iiko), покупателю — чек по 54-ФЗ.</div>
+      <p>${t ? rub(t.total) + ' · ' : ''}привезём ${when}.${t ? ' Курьер позвонит по номеру ' + $('#fPhone').value + '.' : ''}</p>
+      ${note ? `<div class="demo-note">${note}</div>` : ''}
       <button class="btn btn-red" type="button" data-close-co>Вернуться в меню</button></div>`;
     cart = {}; save(); refresh();
+  }
+
+  /* ---------- Возврат со страницы оплаты ---------- */
+  function handleReturn() {
+    const q = new URLSearchParams(location.search);
+    const id = q.get('paid') || q.get('payfail') || q.get('payabort');
+    if (!id) return;
+    history.replaceState(null, '', location.pathname + location.hash);
+    const num = id.split('-').slice(0, 2).join('-');
+    lastFocus = document.activeElement;
+    $('#checkout').classList.add('on');
+    document.body.style.overflow = 'hidden';
+    if (q.get('paid')) {
+      showDone(num, null, '', 'ok');
+      $('#sheet h3').textContent = `Оплата прошла — заказ ${num} готовим`;
+      $('#sheet .done p').textContent = 'Курьер позвонит перед доставкой. Чек придёт на почту или в SMS.';
+      return;
+    }
+    $('#sheet').classList.add('is-done');
+    $('#sheet').innerHTML = `<div class="done"><div class="ok" aria-hidden="true" style="background:var(--red)">!</div>
+      <h3>${q.get('payfail') ? 'Оплата не прошла' : 'Оплата отменена'}</h3>
+      <p>Заказ ${num} не оплачен, поэтому мы его не готовим. Корзина сохранена — можно попробовать ещё раз.</p>
+      <button class="btn btn-red" type="button" data-close-co>Вернуться к заказу</button></div>`;
   }
 
   /* ---------- Подсветка категории при прокрутке ---------- */
@@ -266,4 +327,6 @@
   renderMenu();
   refresh();
   scrollSpy();
+  handleReturn();
+  } // start
 })();

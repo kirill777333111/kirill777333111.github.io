@@ -240,6 +240,7 @@
         </div>
       </fieldset>
 
+      <div class="sr" aria-hidden="true"><label>Не заполняйте <input name="hp" tabindex="-1" autocomplete="off"></label></div>
       <label class="consent" id="consentRow"><input type="checkbox" id="fConsent" required><span>Соглашаюсь на обработку персональных данных по <a href="policy.html" target="_blank">политике конфиденциальности</a> и принимаю <a href="policy.html#offer" target="_blank">оферту</a></span></label>
     </form>
     <div class="aside">
@@ -249,6 +250,7 @@
       <div class="row"><span>Доставка</span><span id="coDelivery"></span></div>
       <div class="row total"><span>Итого</span><span id="coTotal"></span></div>
       <button class="btn btn-red" type="submit" form="coForm" id="payBtn">Оплатить</button>
+      <p class="pay-err" id="payErr" role="alert"></p>
       <p class="secure">Оплата через защищённую страницу банка. Мы не храним данные карт.</p>
     </div>
   </div>
@@ -257,7 +259,7 @@
 <div class="mbar"><button type="button" data-open-cart><span>Корзина · <span data-cart-count>0</span></span><span data-cart-sum></span></button></div>
 <div class="demo-pill">Демо-версия · <a href="credits.html">фото</a></div>
 
-<script src="assets/menu.js"></script>
+<script>window.EDAF_API = window.EDAF_API || ''; /* адрес бэкенда заказов (API Gateway Yandex Cloud); пусто — демо без отправки */</script>
 <script src="assets/app.js"></script>
 </body>
 </html>

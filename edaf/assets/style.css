@@ -234,6 +234,8 @@ legend{font-weight:800;font-size:15px;margin-bottom:10px}
 .aside li span:first-child{flex:1}
 .aside li span:last-child,.row span:last-child{white-space:nowrap}
 .aside .btn{width:100%;margin-top:16px}
+.pay-err{color:var(--red);font-weight:700;font-size:13px;margin-top:10px;text-align:center}
+.pay-err:empty{display:none}
 .aside .secure{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
 .sheet .close-row{display:flex;justify-content:flex-end;margin:-10px -10px 0 0}
 .sheet.is-done{background:#fff;display:block}
