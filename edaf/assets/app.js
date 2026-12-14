@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const API = (window.EDAF_API || '').replace(/\/$/, '');
-  fetch('assets/menu.json?v=emek2', { cache: 'no-cache' })
+  fetch('assets/menu.json?v=emek3', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(start)
     .catch(err => {
@@ -106,6 +106,7 @@
       html+=CATS.map(c=>section(c.id,c.name,dishes.filter(i=>i.cat===c.id),c.note)).join('');
     }
     $('#menuRoot').innerHTML=html;
+    document.dispatchEvent(new Event('menuready'));
     $('#catNav').hidden=mode==='search';
     $('#searchBar').hidden=mode!=='search';
     $('#searchToggle').setAttribute('aria-expanded',mode==='search');
@@ -151,25 +152,49 @@
     if(!scheduled)requestAnimationFrame(()=>{scheduled=false;syncCategory()});
     scheduled=true;
   },{passive:true});
+  // При смене блюда двигаем уже загруженные изображения между позициями.
   const slides=[
-    ['adana','adana','С мангала','Адана-кебаб','Рубленая баранина на углях, печёные овощи, булгур и тёплый лаваш'],
-    ['pide_kasar','pide','Из печи','Пиде с сыром','Тонкое тесто, расплавленный сыр кашар и яйцо с нежным желтком'],
-    ['baklava','baklava','К чаю','Баклава','Четыре кусочка хрустящей баклавы с фисташками и сливочным маслом']
+    ['adana','adana','Турецкая кухня','Адана-кебаб','на углях','Сочная баранина с острым перцем, печёные томаты, булгур и тёплый лаваш.'],
+    ['pide_kasar','pide','Из печи','Пиде с сыром','и яйцом','Хрустящие бортики, тягучий сыр кашар и яйцо с нежным желтком.'],
+    ['baklava','baklava','Восточные сладости','Баклава','с фисташкой','Слоёное тесто, сливочное масло и дроблёные фисташки. Четыре кусочка.'],
+    ['cay','tea','Напитки','Турецкий чай','из Ризе','Чёрный чай с побережья Ризе. Бережно упакуем в термостакан.'],
+    ['hummus','meze','Мезе','Хумус','с тахини','Нут с кунжутной пастой, оливковым маслом, лимоном и зеленью.']
   ];
   let slide=0;
+  const hero=$('.hero');
+  let intro=true;
   function showSlide(index){
-    slide=(index+slides.length)%slides.length;
-    const [id,file,tag,title,desc]=slides[slide];
-    $('#cover').src=`assets/food/${file}-cover.webp`;
-    $('.steam').hidden=slide===2;
+    const value=(index+slides.length)%slides.length;
+    if(!intro&&slide===value)return;
+    slide=value;
+    const [id,theme,tag,title,accent,desc]=slides[slide];
+    hero.dataset.theme=theme;
+    $$('.course').forEach((el,k)=>{
+      const position=(k-slide+slides.length)%slides.length;
+      el.dataset.place=position;
+      el.setAttribute('aria-label',(position?'Выбрать блюдо · ':'Состав · ')+byId[slides[k][0]].name);
+    });
+    $('.steam').hidden=theme==='baklava'||theme==='meze';
     $('#special').textContent=tag;
-    $('#heroName').textContent=title;
+    $('#heroName span').textContent=title;
+    $('#heroName em').textContent=accent;
     $('#heroText').textContent=desc;
     $('#heroWeight').textContent=byId[id].weight;
     $('#heroBuy').dataset.buy=id;
     $('#heroBuy').innerHTML=buyControl(id,true);
     $$('[data-slide]').forEach((el,k)=>el.setAttribute('aria-current',k===slide));
+    if(!intro&&!document.body.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      $('.headlines').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.15,.7,.25,1)'});
+    }
+    intro=false;
   }
+  hero.addEventListener('advance',()=>showSlide(slide+1));
+  hero.addEventListener('click',e=>{
+    const item=e.target.closest('[data-go]');
+    if(!item)return;
+    const n=Number(item.dataset.go);
+    if(n===slide)details(slides[slide][0]);else showSlide(n);
+  });
   let touch;
   $('.hero').addEventListener('touchstart',e=>{touch=e.touches[0]},{passive:true});
   $('.hero').addEventListener('touchend',e=>{

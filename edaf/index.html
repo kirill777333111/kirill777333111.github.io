@@ -6,15 +6,18 @@
 <title>ЕМЕК — доставка турецкой кухни в Москве · Демо</title>
 <meta name="description" content="Кебабы с огня, пиде из печи и восточные сладости. Доставка в радиусе 3 км от ТЦ «Европейский». Демо-меню ЕМЕК.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#0e0d10">
 <meta property="og:image" content="https://kirill777333111.github.io/edaf/assets/food/adana-cover.webp">
 <link rel="icon" href="assets/tulip.svg">
 <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/food/adana-cover.webp" as="image">
-<link rel="stylesheet" href="assets/style.css?v=emek2">
+<link rel="preload" href="assets/food/ember-adana.webp" as="image">
+<link rel="stylesheet" href="assets/style.css?v=emek3">
+<link rel="stylesheet" href="assets/motion.css?v=emek3">
 </head>
 <body id="top">
+<div class="light-pools" aria-hidden="true"></div>
+<div class="reading-progress" aria-hidden="true"></div>
 <svg xmlns="http://www.w3.org/2000/svg" hidden><defs><symbol viewBox="0 0 24 24" id="i-pin"><path d="M12 22S4 15 4 9a8 8 0 1 1 16 0c0 6-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-bag"><path d="M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 1 1 8 0v3"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-heart"><path d="M12 21 3.8 13C-2 7.3 6 .3 11 5.4l1 1 1-1C18 .3 26 7.3 20.2 13Z"/></symbol>
@@ -41,18 +44,40 @@
 </header>
 <main>
  <div class="wrap">
-  <section class="hero" aria-label="Блюда недели" aria-roledescription="Карусель">
-    <img id="cover" src="assets/food/adana-cover.webp" alt="" width="1984" height="792" fetchpriority="high">
-    <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="hero-copy" aria-live="polite">
-      <div class="eyebrow"><img alt="" src="assets/tulip.svg" width="17" height="20"><span id="special">С мангала</span></div>
-      <h1 id="heroName">Адана-кебаб</h1>
-      <p id="heroText">Рубленая баранина на углях, печёные овощи, булгур и тёплый лаваш</p>
-      <div class="hero-actions"><span id="heroBuy"></span><span id="heroWeight">380 г</span></div>
+  <section class="hero" aria-label="Блюда ЕМЕК" aria-roledescription="Карусель" data-theme="adana">
+    <div class="hero-copy">
+      <div class="eyebrow"><img alt="" src="assets/tulip.svg" width="17" height="20"><span id="special">Турецкая кухня</span><i></i><span id="heroWeight">380 г</span></div>
+      <div class="headlines">
+        <h1 id="heroName"><span>Адана-кебаб</span> <em>на углях</em></h1>
+        <p id="heroText">Сочная баранина с острым перцем, печёные томаты, булгур и тёплый лаваш.</p>
+      </div>
+      <div class="hero-actions"><span id="heroBuy"></span><a href="#menu" class="view-menu" data-reset>Всё меню <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+      <div class="transport">
+        <button data-step="-1" aria-label="Предыдущее блюдо"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <div class="dots"><button data-slide="0" aria-label="Адана-кебаб" aria-current="true"></button><button data-slide="1" aria-label="Пиде с сыром" aria-current="false"></button><button data-slide="2" aria-label="Баклава" aria-current="false"></button><button data-slide="3" aria-label="Турецкий чай" aria-current="false"></button><button data-slide="4" aria-label="Хумус" aria-current="false"></button></div>
+        <button data-step="1" aria-label="Следующее блюдо"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+        <button id="still" aria-label="Приостановить анимацию" title="Приостановить анимацию" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path class="stop" d="M8 5v14m8-14v14"/><path class="play" d="M7 4v16l12-8Z"/></svg></button>
+      </div>
     </div>
-    <div class="dots"><button data-slide="0" aria-label="Блюдо 1" aria-current="true"></button><button data-slide="1" aria-label="Блюдо 2" aria-current="false"></button><button data-slide="2" aria-label="Блюдо 3" aria-current="false"></button></div>
-    <div class="arrows"><button data-step="-1" aria-label="Назад"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button data-step="1" aria-label="Вперёд"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+    <div class="theatre">
+      <div class="heat"></div>
+      <div class="orbit"><i></i><i></i><i></i></div>
+      <canvas id="embers" aria-hidden="true" width="820" height="690"></canvas>
+      <div class="courses">
+       <button type="button" class="course adana" data-go="0" data-place="0" aria-label="Адана-кебаб" tabindex="-1"><span class="depth"><span class="drift"><img id="cover" fetchpriority="high" src="assets/food/ember-adana.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
+       <button type="button" class="course pide" data-go="1" data-place="1" aria-label="Пиде с сыром" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/food/ember-pide.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
+       <button type="button" class="course baklava" data-go="2" data-place="2" aria-label="Баклава" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/food/ember-baklava.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
+       <button type="button" class="course tea" data-go="3" data-place="3" aria-label="Турецкий чай" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/food/ember-tea.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
+       <button type="button" class="course meze" data-go="4" data-place="4" aria-label="Хумус" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/food/ember-meze.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
+      </div>
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
   </section>
+ </div>
+ <div class="flavours" aria-hidden="true">
+   <div class="marquee"><div><span>Кебабы</span><span>Мезе</span><span>Пиде</span><span>Завтраки</span><span>Баклава</span><span>Гриль</span><span>Кейтеринг</span><span>Десерты</span><span>Турецкий чай</span></div></div>
+ </div>
+ <div class="wrap">
   <section class="features" id="promo" aria-label="Предложения">
    <button data-feature="builder"><b>Соберите<br>свой пиде</b><span>От 590 ₽ <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span></button>
    <button data-feature="tea"><b>Чай<br>в подарок</b><span>К завтракам <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span></button>
@@ -168,5 +193,6 @@
 <div class="mbar"><button type="button" data-open-cart><span>Корзина · <span data-cart-count>0</span></span><span data-cart-sum></span></button></div>
 
 <div class="sr" id="announce" aria-live="polite"></div>
-<script src="assets/app.js?v=emek2"></script>
+<script src="assets/app.js?v=emek3"></script>
+<script src="assets/motion.js?v=emek3"></script>
 </body></html>
