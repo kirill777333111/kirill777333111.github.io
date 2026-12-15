@@ -49,11 +49,8 @@ h2{font-size:clamp(24px,2.4vw,36px)}small,.note{color:var(--muted)}
 .save{background:#121212ae;backdrop-filter:blur(10px);border-color:#ffffff50}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin:var(--gap) 0 8px;scroll-margin-top:12px}
 .features button{position:relative;border-radius:20px;overflow:hidden;isolation:isolate;aspect-ratio:3/1.025;text-align:left;color:#241a0d;padding:5.1% 5.6%;display:flex;flex-direction:column;justify-content:space-between;background:#ffbc00}
-.features button:before{content:"";position:absolute;z-index:-2;inset:0;background:url(food/features.webp) center 0/103% auto no-repeat;transition:transform .35s}
 .features button:nth-child(2){background:#b8d38f;color:#142311}
-.features button:nth-child(2):before{background-position:center 50%}
 .features button:nth-child(3){background:#bd1d18;color:white}
-.features button:nth-child(3):before{background-position:center 100%}
 .features b{font:700 clamp(17px,1.65vw,25px)/1.13 var(--head);letter-spacing:-.045em}
 .features span{display:inline-flex;align-items:center;gap:10px;font-size:clamp(13px,1.04vw,16px);font-weight:800}
 .features .icon{width:18px;height:18px}
@@ -248,7 +245,6 @@ legend{font-weight:800;font-size:15px;margin-bottom:10px}
   .wrap{width:94%}.doc{width:90%}
   #catNav a{padding:12px 15px;font-size:14px}
   .features button{aspect-ratio:2.7;padding:5.5%}
-  .features button:before{background-size:114% auto;background-position-x:31%}
   .card .body{padding:14px}.price{font-size:19px}
   s{font-size:13px;display:block;margin:4px 0 0}
 }
@@ -256,7 +252,6 @@ legend{font-weight:800;font-size:15px;margin-bottom:10px}
   .head nav{display:none}.location{margin-right:auto}.burger{display:flex}.head{gap:10px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .features button{aspect-ratio:2.3}.features b{font-size:16px}.features span{font-size:13px;gap:4px}
-  .features button:before{background-size:134% auto;background-position-x:20%!important}
   .features .icon{width:14px}
   .delivery{gap:4%;font-size:14px}
   .sheet{display:block;background:var(--card)}.aside{position:static;background:#2c2b2a;max-height:none}
@@ -271,7 +266,6 @@ legend{font-weight:800;font-size:15px;margin-bottom:10px}
   .cart-btn{padding:0 13px;font-size:14px;min-height:40px;gap:7px}
   .features{display:flex;overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin:12px -16px 0;padding:0 16px;scroll-padding:16px}
   .features button{border-radius:16px;flex:none;width:clamp(244px,63vw,300px);aspect-ratio:2.6;padding:14px 16px;scroll-snap-align:start}
-  .features button:before{background-size:117.5% auto;background-position-x:24%!important}
   .features b{font-size:17px}
   .tools{gap:7px}#catNav{gap:7px}#catNav a{font-size:14px;padding:10px 15px}
   .menu-cat{padding:6px 0 26px}.menu-cat .note{font-size:14px}
@@ -316,4 +310,4 @@ legend{font-weight:800;font-size:15px;margin-bottom:10px}
   .features{margin-inline:-12px;padding-inline:12px}.features b{font-size:15px}
   .bases label>span{font-size:12px}.ingredients label{gap:6px;font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion=on]),html:not([data-motion=on]) *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

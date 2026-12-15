@@ -4,13 +4,28 @@
 (function () {
   'use strict';
   const API = (window.EDAF_API || '').replace(/\/$/, '');
-  fetch('assets/menu.json?v=emek3', { cache: 'no-cache' })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(start)
-    .catch(err => {
-      console.error(err);
-      document.getElementById('menuRoot').innerHTML = '<p class="menu-cat">Меню не загрузилось. Обновите страницу, пожалуйста.</p>';
-    });
+  async function loadMenu(){
+    const root=document.getElementById('menuRoot');
+    root.innerHTML='<p class="loading" role="status">Загружаем меню…</p>';
+    for(let n=0;n<2;n++){
+      try{
+        const r=await fetch('assets/menu.json?v=emek4',{cache:'no-cache'});
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        const data=await r.json();
+        if(!data.settings||!Array.isArray(data.items)||!Array.isArray(data.categories))throw new Error('menu');
+        return data;
+      }catch{
+        if(!n)await new Promise(resolve=>setTimeout(resolve,480));
+      }
+    }
+    root.innerHTML='<div class="menu-cat" role="alert"><p>Не удалось загрузить меню.</p><button class="link">Попробовать ещё раз</button></div>';
+    root.querySelector('button').onclick=init;
+  }
+  async function init(){
+    const data=await loadMenu();
+    if(data)start(data);
+  }
+  init();
 
   function start(DATA) {
   const { settings: S, categories: CATS, items: ITEMS } = DATA;
@@ -26,10 +41,13 @@
       .formatToParts(d).map(x => [x.type, x.value]));
     return { h: +p.hour, m: +p.minute };
   }
-  const now = msk();
-  const minutesNow = now.h * 60 + now.m;
-  const isOpen = minutesNow >= S.open * 60 && minutesNow < S.close * 60 - 30; // последний заказ за 30 мин до закрытия
+  let minutesNow,isOpen;
+  function updateHours(){
+    const now = msk();
+    minutesNow = now.h * 60 + now.m;
+    isOpen = minutesNow >= S.open * 60 && minutesNow < S.close * 60 - 30; // последний заказ за 30 мин до закрытия
 
+  }
   /* ---------- Корзина ---------- */
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { cart = {}; }
@@ -117,25 +135,27 @@
     mode=next;
     $('#q').value='';
     renderMenu();
-    if(scroll)$('#menu').scrollIntoView({behavior:'instant'});
+    if(scroll)$('#menu').scrollIntoView({behavior:reduce()?'instant':'smooth'});
     if(next==='search')$('#q').focus({preventScroll:true});
   }
   function syncCategory(){
     if(mode==='search')return;
-    const edge=$('.ribbon').getBoundingClientRect().bottom+44;
+    const edge=$('.ribbon').getBoundingClientRect().bottom+52;
     let selected=mode==='all'?'choice':null;
     for(const el of $$('.menu-cat'))if(el.getBoundingClientRect().top<=edge)selected=el.id.slice(4);
     for(const a of $$('#catNav a')){
       const active=a.dataset.cat===selected;
       if(a.classList.contains('active')===active)continue;
       a.classList.toggle('active',active);
+      if(active)a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
       if(active){
         const nav=$('#catNav');
-        nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:reduce?'instant':'smooth'});
+        nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:reduce()?'instant':'smooth'});
       }
     }
   }
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce=()=>document.documentElement.dataset.motion==='off';
   $('#catNav').innerHTML=tabs.map(c=>`<a href="#cat-${c.id}" data-cat="${c.id}">${short[c.id]||c.name}</a>`).join('');
   const track=$('#catNav'),more=$('#scrollTabs');
   function showMore(){
@@ -143,7 +163,7 @@
     more.hidden=track.hidden||track.scrollWidth<=available+1;
     more.classList.toggle('at-end',track.scrollLeft+track.clientWidth>=track.scrollWidth-2);
   }
-  more.onclick=()=>track.scrollTo({left:more.classList.contains('at-end')?0:track.scrollLeft+track.clientWidth*.8,behavior:reduce?'instant':'smooth'});
+  more.onclick=()=>track.scrollTo({left:more.classList.contains('at-end')?0:track.scrollLeft+track.clientWidth*.8,behavior:reduce()?'instant':'smooth'});
   track.addEventListener('scroll',showMore,{passive:true});
   new ResizeObserver(showMore).observe(track);
   document.fonts.ready.then(showMore);
@@ -183,9 +203,6 @@
     $('#heroBuy').dataset.buy=id;
     $('#heroBuy').innerHTML=buyControl(id,true);
     $$('[data-slide]').forEach((el,k)=>el.setAttribute('aria-current',k===slide));
-    if(!intro&&!document.body.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      $('.headlines').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.15,.7,.25,1)'});
-    }
     intro=false;
   }
   hero.addEventListener('advance',()=>showSlide(slide+1));
@@ -220,6 +237,7 @@
       const bits=$$('.ingredients :checked').reduce((s,c)=>s+Number(c.value),0);
       const id=$('.bases :checked').value+(bits?'-'+bits:'');
       const i=byId[id];
+      if(!reduce()&&$('#combo').dataset.add)$('#combo').animate([{scale:'.97'},{scale:'1'}],{duration:280,easing:'ease-out'});
       $('#combo').dataset.add=id;
       $('#combo').textContent=`В корзину · ${i.weight} · ${rub(i.price)}`;
     }
@@ -262,14 +280,19 @@
       const km=Math.hypot((x-.5)*650,(y-.5)*450)*40075*Math.cos(55.74456*Math.PI/180)/(256*2**12);
       const pin=$('#pin');
       pin.style.left=x*100+'%';pin.style.top=y*100+'%';pin.hidden=false;
+      if(!reduce())pin.animate([{scale:'.35',opacity:0},{scale:'1.38',opacity:1,offset:.55},{scale:'1'}],{duration:480,easing:'ease-out'});
       pin.classList.toggle('inside',km<=3);
       $('#zoneText').textContent=`≈ ${km.toFixed(1).replace('.',',')} км · ${km<=3?'Доставим. От 4 000 ₽ бесплатно':'За пределами доставки'}`;
     }
     map.onclick=e=>{
       const r=map.getBoundingClientRect();
+      $$('[data-point]').forEach(el=>el.setAttribute('aria-pressed','false'));
       mark((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
     };
-    $$('[data-point]').forEach(el=>el.onclick=()=>mark(...el.dataset.point.split(',').map(Number)));
+    $$('[data-point]').forEach(el=>el.onclick=()=>{
+      $$('[data-point]').forEach(btn=>btn.setAttribute('aria-pressed',el===btn));
+      mark(...el.dataset.point.split(',').map(Number));
+    });
     function offline(){
       map.classList.add('unavailable');map.hidden=true;
       $('#zoneText').textContent='Карта недоступна. Проверьте расстояние от ТЦ «Европейский» на Яндекс Картах.';
@@ -295,7 +318,7 @@
     lines.innerHTML = Object.entries(cart).map(([id, q]) => {
       const i = byId[id];
       return `<div class="line">${photo(i)}<div><b>${i.name}</b><small>${i.weight} · ${rub(i.price)}</small></div>
-        <div class="qty"><button type="button" data-dec="${id}" aria-label="Убрать одну">−</button><output>${q}</output><button type="button" data-inc="${id}" aria-label="Добавить ещё">+</button></div></div>`;
+        <div class="qty"><button type="button" data-dec="${id}" aria-label="Убрать одну">−</button><output>${q}</output><button type="button" data-inc="${id}" aria-label="Добавить ещё" ${q>=50?'disabled':''}>+</button></div></div>`;
     }).join('') + (t.gift ? `<div class="line gift">${photo(byId[S.giftTea.img])}<div><b>${S.giftTea.name}</b><small>${S.giftTea.weight}</small></div><span class="gift-tag">0 ₽</span></div>` : '');
 
     const left = S.minOrder - t.goods;
@@ -332,6 +355,9 @@
     $('#coDelivery').textContent = t.delivery ? rub(t.delivery) : 'бесплатно';
     $('#coTotal').textContent = rub(t.total);
     $('#payBtn').textContent = (API?'Оплатить ':'Проверить заказ · ') + rub(t.total);
+    updateHours();
+    $('#whenAsap').disabled=false;
+    $('#asapNote').textContent='В часы работы кухни';
     $('#fSlot').innerHTML = slots().map(s => `<option>${s}</option>`).join('');
     if (!isOpen) {
       $('#whenAsap').disabled = true; $('#whenTime').checked = true;

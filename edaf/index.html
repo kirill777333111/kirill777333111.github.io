@@ -12,8 +12,8 @@
 <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/food/ember-adana.webp" as="image">
-<link rel="stylesheet" href="assets/style.css?v=emek3">
-<link rel="stylesheet" href="assets/motion.css?v=emek3">
+<link rel="stylesheet" href="assets/style.css?v=emek4">
+<link rel="stylesheet" href="assets/motion.css?v=emek4">
 </head>
 <body id="top">
 <div class="light-pools" aria-hidden="true"></div>
@@ -56,13 +56,14 @@
         <button data-step="-1" aria-label="Предыдущее блюдо"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
         <div class="dots"><button data-slide="0" aria-label="Адана-кебаб" aria-current="true"></button><button data-slide="1" aria-label="Пиде с сыром" aria-current="false"></button><button data-slide="2" aria-label="Баклава" aria-current="false"></button><button data-slide="3" aria-label="Турецкий чай" aria-current="false"></button><button data-slide="4" aria-label="Хумус" aria-current="false"></button></div>
         <button data-step="1" aria-label="Следующее блюдо"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
-        <button id="still" aria-label="Приостановить анимацию" title="Приостановить анимацию" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path class="stop" d="M8 5v14m8-14v14"/><path class="play" d="M7 4v16l12-8Z"/></svg></button>
+        <button id="still" aria-label="Приостановить анимацию" title="Приостановить анимацию" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path class="stop" d="M8 5v14m8-14v14"/><path class="play" d="M7 4v16l12-8Z"/></svg><span>Пауза</span></button>
       </div>
     </div>
     <div class="theatre">
       <div class="heat"></div>
       <div class="orbit"><i></i><i></i><i></i></div>
       <canvas id="embers" aria-hidden="true" width="820" height="690"></canvas>
+      <div class="garnish" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="courses">
        <button type="button" class="course adana" data-go="0" data-place="0" aria-label="Адана-кебаб" tabindex="-1"><span class="depth"><span class="drift"><img id="cover" fetchpriority="high" src="assets/food/ember-adana.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
        <button type="button" class="course pide" data-go="1" data-place="1" aria-label="Пиде с сыром" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/food/ember-pide.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
@@ -75,7 +76,7 @@
   </section>
  </div>
  <div class="flavours" aria-hidden="true">
-   <div class="marquee"><div><span>Кебабы</span><span>Мезе</span><span>Пиде</span><span>Завтраки</span><span>Баклава</span><span>Гриль</span><span>Кейтеринг</span><span>Десерты</span><span>Турецкий чай</span></div></div>
+   <div class="marquee"><div><span>Кебабы</span><span>Мезе</span><span>Пиде</span><span>Завтраки</span><span>Баклава</span><span>Лахмаджун</span><span>Шиш-тавук</span><span>Хумус</span><span>Турецкий чай</span><span>Менемен</span></div></div>
  </div>
  <div class="wrap">
   <section class="features" id="promo" aria-label="Предложения">
@@ -109,6 +110,7 @@
   </div>
  </section>
 </main>
+<a class="back-top" aria-label="Вернуться наверх" href="#top" hidden><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
 <footer class="wrap footer">
  <a href="#top" class="logo" aria-label="ЕМЕК, на главную"><img src="assets/tulip.svg" width="38" height="44" alt=""><b>ЕМЕК</b></a><span>Турецкая, восточная и европейская кухня</span>
  <a href="policy.html">Условия демо</a><a href="credits.html">Иллюстрации</a><a href="#top">Наверх ↑</a>
@@ -193,6 +195,6 @@
 <div class="mbar"><button type="button" data-open-cart><span>Корзина · <span data-cart-count>0</span></span><span data-cart-sum></span></button></div>
 
 <div class="sr" id="announce" aria-live="polite"></div>
-<script src="assets/app.js?v=emek3"></script>
-<script src="assets/motion.js?v=emek3"></script>
+<script src="assets/app.js?v=emek4"></script>
+<script src="assets/motion.js?v=emek4"></script>
 </body></html>
