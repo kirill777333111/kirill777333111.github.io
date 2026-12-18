@@ -155,54 +155,9 @@
       depth.style.setProperty('--ry',(x*z*.20).toFixed(2)+'deg');depth.style.setProperty('--rx',(-y*z*.18).toFixed(2)+'deg');
     }
   }
-  // Небольшой слой углей за тарелкой. Пульсация жара и подъём искр рассчитаны по времени.
+  // Тёплый свет и движение золотистых частиц.
   const canvas=$('#embers'),ctx=canvas.getContext("2d");
   const sparks=Array.from({length:92},()=>({u:Math.random(),v:Math.random(),phase:Math.random(),life:2+Math.random()*4,size:.45+Math.random()*1.65}));
-  // Низкое разрешение у слоя пламени позволяет сгладить края при увеличении.
-  const hotLayer=document.createElement("canvas");
-  const w=hotLayer.width=148,h=hotLayer.height=92;
-  const burner=hotLayer.getContext("2d");
-  const heatPixels=burner?.createImageData(w,h);
-  const grid=Float32Array.from({length:16384},()=>Math.random());
-  function noise(x,y){
-    const ix=Math.floor(x),iy=Math.floor(y);
-    let u=x-ix,v=y-iy;
-    u=u*u*(3-2*u);v=v*v*(3-2*v);
-    const k=ix+iy*128;
-    const a=grid[k&16383]*(1-u)+grid[(k+1)&16383]*u;
-    const b=grid[(k+128)&16383]*(1-u)+grid[(k+129)&16383]*u;
-    return a+(b-a)*v;
-  }
-  function furnace(time){
-    if(!burner)return;
-    const data=heatPixels.data;
-    const clock=time*2.15;
-    for(let j=0;j<h;j++){
-      const v=j/h;
-      const rise=v*4.5+clock;
-      const curl=(.85-v)*1.5;
-      for(let i=0;i<w;i++){
-        const u=i/w;
-        const swirl=noise(u*5+clock*.12,rise)*curl;
-        const streak=u*14+swirl*2;
-        const n=.68*noise(streak,rise)+.24*noise(streak*2.7,rise*2.1)+.08*noise(streak*6,rise*6);
-        const dome=1-(u-.5)*(u-.5)*4;
-        const edge=Math.max(0,1-Math.abs(v-.64)*1.85);
-        const flux=clamp((edge*dome+n*.88-.86)*1.9,0,1);
-        const k=(i+j*w)*4;
-        data[k]=255;data[k+1]=44+134*flux;data[k+2]=7+25*flux;
-        data[k+3]=flux*flux*222*clamp((1-v)*4,0,1);
-      }
-    }
-    burner.putImageData(heatPixels,0,0);
-    const grill=hero.dataset.theme==='adana';
-    const breath=14*Math.sin(time*2.35)+8*Math.sin(time*5.4)+42*flash;
-    ctx.drawImage(hotLayer,grill?37:80,(grill?-93:-12)-breath,grill?746:666,495+breath);
-    ctx.save();
-    ctx.globalAlpha=.44;
-    ctx.drawImage(hotLayer,35,135-breath*.4,728,460);
-    ctx.restore();
-  }
   function paint(time){
     if(!ctx)return;
     ctx.clearRect(0,0,820,690);
@@ -214,7 +169,6 @@
       const f=ctx.createRadialGradient(420,354,5,420,354,267);
       f.addColorStop(0,'rgba(255,111,12,.64)');f.addColorStop(.71,'rgba(238,66,8,.24)');f.addColorStop(1,'rgba(147,50,5,0)');
       ctx.fillStyle=f;ctx.globalAlpha=.78+Math.sin(time*4)*.1;ctx.fillRect(100,25,630,610);ctx.restore();
-      furnace(time);
     }
     ctx.lineCap="round";
     for(const s of sparks){

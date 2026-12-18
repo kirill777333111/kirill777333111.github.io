@@ -3,17 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YEMEK — доставка турецкой кухни в Москве · Демо</title>
-<meta name="description" content="Кебабы с огня, пиде из печи и восточные сладости. Доставка в радиусе 3 км от ТЦ «Европейский». Демо-меню YEMEK.">
+<title>YEMEK — доставка турецкой кухни в Москве у м. Киевская</title>
+<meta name="description" content="Скоро открытие YEMEK у метро Киевская. Загляните в меню турецкой кухни, выберите пиде, кебаб или десерт и проверьте зону доставки по Москве.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0e0d10">
-<meta property="og:image" content="https://kirill777333111.github.io/edaf/assets/food/adana-cover.webp">
+<meta name="theme-color" content="#080430">
+<meta property="og:image" content="https://kirill777333111.github.io/edaf/assets/delivery/kebab.webp">
+<meta property="og:title" content="YEMEK · Скоро открытие">
+<meta property="og:description" content="Турецкая кухня с доставкой от Киевской. Посмотрите меню и предложите любимое блюдо.">
+<link rel="canonical" href="https://kirill777333111.github.io/edaf/">
+<link rel="icon" sizes="32x32" href="favicon.ico">
 <link rel="icon" href="assets/tulip.svg">
 <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/food/ember-adana.webp" as="image">
-<link rel="stylesheet" href="assets/style.css?v=emek4">
-<link rel="stylesheet" href="assets/motion.css?v=emek4">
+<link rel="preload" href="assets/delivery/kebab.webp" as="image">
+<link rel="stylesheet" href="assets/style.css?v=winter12">
+<link rel="stylesheet" href="assets/motion.css?v=winter12">
+<link rel="stylesheet" href="assets/winter.css?v=winter12">
 </head>
 <body id="top">
 <div class="light-pools" aria-hidden="true"></div>
@@ -30,6 +35,18 @@
 <symbol viewBox="0 0 24 24" id="i-plus"><path d="M4 12h16m-8-8v16"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-close"><path d="M5 5l14 14m0-14L5 19"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-check"><path d="m4 12 5 5L20 6"/></symbol></defs></svg>
+<button class="opening" data-wish><span>СКОРО ОТКРЫТИЕ - ШЛИТЕ ВАШИ ХОТЕЛКИ ПО МЕНЮ</span><b>Предложить блюдо ↗</b></button>
+<dialog id="wish" aria-labelledby="wishTitle"><button type="button" class="x" data-dismiss aria-label="Закрыть">×</button>
+<form id="wishForm" class="panel" method="dialog">
+  <h2 id="wishTitle">Что добавим в меню?</h2>
+  <p id="wishNote">Напишите, какого блюда вам не хватает. Без имён, телефонов и адресов.</p>
+  <label for="suggestion">Ваше пожелание</label>
+  <textarea id="suggestion" maxlength="400" minlength="2" rows="4" placeholder="Например, пиде со шпинатом и сыром" required></textarea>
+  <input type="text" autocomplete="off" tabindex="-1" aria-hidden="true" id="verification" hidden>
+  <button class="btn" id="sendWish">Отправить пожелание</button>
+  <button class="link" id="shareWish" type="button" hidden>Поделиться</button>
+  <p id="wishStatus" role="status"></p>
+</form></dialog>
 <header class="header">
  <div class="wrap head">
    <a href="#top" class="logo" aria-label="YEMEK, на главную"><img src="assets/tulip.svg" width="38" height="44" alt=""><b>YEMEK</b></a>
@@ -45,16 +62,17 @@
 <main>
  <div class="wrap">
   <section class="hero" aria-label="Блюда YEMEK" aria-roledescription="Карусель" data-theme="adana">
+   <div class="turkey" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="hero-copy">
       <div class="eyebrow"><img alt="" src="assets/tulip.svg" width="17" height="20"><span id="special">Турецкая кухня</span><i></i><span id="heroWeight">380 г</span></div>
       <div class="headlines">
-        <h1 id="heroName"><span>Адана-кебаб</span> <em>на углях</em></h1>
+        <h1 id="heroName"><span>Адана-кебаб</span> <em>с булгуром</em></h1>
         <p id="heroText">Сочная баранина с острым перцем, печёные томаты, булгур и тёплый лаваш.</p>
       </div>
       <div class="hero-actions"><span id="heroBuy"></span><a href="#menu" class="view-menu" data-reset>Всё меню <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
       <div class="transport">
         <button data-step="-1" aria-label="Предыдущее блюдо"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
-        <div class="dots"><button data-slide="0" aria-label="Адана-кебаб" aria-current="true"></button><button data-slide="1" aria-label="Пиде с сыром" aria-current="false"></button><button data-slide="2" aria-label="Баклава" aria-current="false"></button><button data-slide="3" aria-label="Турецкий чай" aria-current="false"></button><button data-slide="4" aria-label="Хумус" aria-current="false"></button></div>
+        <div class="dots"><button data-slide="0" aria-label="Адана-кебаб" aria-current="true"></button><button data-slide="1" aria-label="Пиде с сыром" aria-current="false"></button><button data-slide="2" aria-label="Баклава" aria-current="false"></button><button data-slide="3" aria-label="Айран" aria-current="false"></button><button data-slide="4" aria-label="Хумус" aria-current="false"></button></div>
         <button data-step="1" aria-label="Следующее блюдо"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
         <button id="still" aria-label="Приостановить анимацию" title="Приостановить анимацию" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path class="stop" d="M8 5v14m8-14v14"/><path class="play" d="M7 4v16l12-8Z"/></svg><span>Пауза</span></button>
       </div>
@@ -65,25 +83,27 @@
       <canvas id="embers" aria-hidden="true" width="820" height="690"></canvas>
       <div class="garnish" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="courses">
-       <button type="button" class="course adana" data-go="0" data-place="0" aria-label="Адана-кебаб" tabindex="-1"><span class="depth"><span class="drift"><img id="cover" fetchpriority="high" src="assets/food/ember-adana.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
+       <button type="button" class="course adana" data-go="0" data-place="0" aria-label="Адана-кебаб" tabindex="-1"><span class="depth"><span class="drift"><img id="cover" fetchpriority="high" src="assets/delivery/kebab.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
        <button type="button" class="course pide" data-go="1" data-place="1" aria-label="Пиде с сыром" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/food/ember-pide.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
-       <button type="button" class="course baklava" data-go="2" data-place="2" aria-label="Баклава" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/food/ember-baklava.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
-       <button type="button" class="course tea" data-go="3" data-place="3" aria-label="Турецкий чай" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/food/ember-tea.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
-       <button type="button" class="course meze" data-go="4" data-place="4" aria-label="Хумус" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/food/ember-meze.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
+       <button type="button" class="course baklava" data-go="2" data-place="2" aria-label="Баклава" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/delivery/sweets.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
+       <button type="button" class="course tea" data-go="3" data-place="3" aria-label="Айран" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/delivery/bottle.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
+       <button type="button" class="course meze" data-go="4" data-place="4" aria-label="Хумус" tabindex="-1"><span class="depth"><span class="drift"><img src="assets/delivery/dip.webp" width="1536" height="1024" draggable="false" alt=""></span></span></button>
       </div>
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
   </section>
  </div>
  <div class="flavours" aria-hidden="true">
-   <div class="marquee"><div><span>Кебабы</span><span>Мезе</span><span>Пиде</span><span>Завтраки</span><span>Баклава</span><span>Лахмаджун</span><span>Шиш-тавук</span><span>Хумус</span><span>Турецкий чай</span><span>Менемен</span></div></div>
+   <div class="marquee"><div><span>Кебабы</span><span>Мезе</span><span>Пиде</span><span>Завтраки</span><span>Баклава</span><span>Лахмаджун</span><span>Шиш-тавук</span><span>Хумус</span><span>Айран</span><span>Менемен</span></div></div>
  </div>
  <div class="wrap">
+  <h2 class="offers-title">Акции и предложения</h2>
   <section class="features" id="promo" aria-label="Предложения">
-   <button data-feature="builder"><b>Соберите<br>свой пиде</b><span>От 590 ₽ <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span></button>
-   <button data-feature="tea"><b>Чай<br>в подарок</b><span>К завтракам <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span></button>
-   <button data-feature="party"><b>На 4–20<br>гостей</b><span>Кейтеринг <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span></button>
+   <button data-feature="builder"><b>Соберите<br>свой пиде</b><span>Собрать <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span></button>
+   <button data-feature="breakfast"><b>Айран<br>в подарок</b><span>К завтракам <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span></button>
+   <button data-feature="party"><b>На 4–20<br>гостей</b><span>Выбрать набор <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span></button>
   </section>
+  <div class="street" aria-hidden="true"></div>
  </div>
  <div id="menu">
   <div class="ribbon">
@@ -96,36 +116,55 @@
   </div>
   <div class="wrap" id="menuRoot"><p class="loading">Загружаем меню…</p></div>
  </div>
+ <div class="wrap"><div class="street" aria-hidden="true"></div></div>
  <section class="wrap delivery" id="delivery">
   <div class="terms">
    <p class="eyebrow">Москва · м. Киевская</p>
    <h2>Доставка</h2>
-   <p>Привозим в радиусе 3 км от ТЦ «Европейский». Работаем только на доставку.</p>
-   <dl><div><dt>Ежедневно</dt><dd>08:00 – 23:00</dd></div><div><dt>Заказ от</dt><dd>2 000 ₽</dd></div><div><dt>Доставка</dt><dd>249 ₽</dd></div><div><dt>От 4 000 ₽</dt><dd>Бесплатно</dd></div></dl>
-   <a class="link" href="https://yandex.ru/maps/?ll=37.56617%2C55.74456&amp;z=13&amp;pt=37.56617%2C55.74456" target="_blank" rel="noopener noreferrer">Открыть на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+   <p>Планируем доставлять ежедневно с 8:00 до 23:00. Заказ от 2 000 ₽. Расстояние считаем по прямой от ТЦ «Европейский».</p>
+   <dl class="fares"><div><dt>До 1,5 км</dt><dd>Бесплатно</dd></div><div><dt>Свыше 1,5 до 3 км</dt><dd>249 ₽</dd></div><div><dt>Свыше 3 до 5 км</dt><dd>549 ₽</dd></div><div><dt>Дальше 5 км</dt><dd>Уточните у нас</dd></div></dl>
+   <a class="link" href="https://yandex.ru/maps/?ll=37.56617%2C55.74456&amp;z=13&amp;pt=37.56617%2C55.74456" target="_blank" rel="noopener noreferrer">Открыть на Яндекс Картах ↗</a>
   </div>
   <div class="zone">
-    <div id="map" role="group" aria-label="Карта примерной зоны доставки"><img src="https://static-maps.yandex.ru/1.x/?ll=37.56617,55.74456&amp;z=12&amp;size=650,450&amp;l=map&amp;lang=ru_RU&amp;pt=37.56617,55.74456,pm2rdl&amp;pl=c:F13E1AFF,f:FF542333,w:4,37.61405,55.74456,37.61364,55.74808,37.61242,55.75154,37.61040,55.75487,37.60763,55.75803,37.60415,55.76097,37.60002,55.76362,37.59532,55.76594,37.59011,55.76790,37.58449,55.76946,37.57856,55.77059,37.57242,55.77128,37.56617,55.77151,37.55992,55.77128,37.55378,55.77059,37.54785,55.76946,37.54223,55.76790,37.53702,55.76594,37.53232,55.76362,37.52819,55.76097,37.52471,55.75803,37.52194,55.75487,37.51992,55.75154,37.51870,55.74808,37.51829,55.74456,37.51870,55.74104,37.51992,55.73758,37.52194,55.73425,37.52471,55.73109,37.52819,55.72815,37.53232,55.72550,37.53702,55.72318,37.54223,55.72122,37.54785,55.71966,37.55378,55.71853,37.55992,55.71784,37.56617,55.71761,37.57242,55.71784,37.57856,55.71853,37.58449,55.71966,37.59011,55.72122,37.59532,55.72318,37.60002,55.72550,37.60415,55.72815,37.60763,55.73109,37.61040,55.73425,37.61242,55.73758,37.61364,55.74104,37.61405,55.74456" alt="Карта: зона доставки — круг радиусом 3&nbsp;км вокруг ТЦ «Европейский»" width="650" height="450" loading="lazy" id="zonePic" referrerpolicy="no-referrer"><span id="pin" hidden></span></div>
-    <div class="map-note"><b id="zoneText" role="status">Нажмите на карту, чтобы проверить точку</b><div id="places"><button data-point=".5,.5">Киевская</button><button data-point=".35,.37">Москва-Сити</button><button data-point=".786,.407">Красная площадь</button></div></div>
+    <p id="mapHelp" tabindex="-1">Нажмите на карту или выберите ориентир</p>
+    <div id="map" role="group" aria-label="Зоны доставки от ТЦ Европейский">
+      <img src="https://static-maps.yandex.ru/1.x/?ll=37.56617,55.74456&amp;z=12&amp;size=650,450&amp;l=map&amp;lang=ru_RU" id="zonePic" loading="lazy" width="650" height="450" alt="Район Киевского вокзала в Москве">
+      <svg viewBox="0 0 650 450" id="zoneRings" aria-hidden="true"></svg>
+      <span id="pin" hidden></span>
+    </div>
+    <div class="map-note"><div role="status"><b id="zoneText">Сколько стоит доставка до вас?</b><small id="zoneDistance"></small></div>
+      <div id="places"></div><button id="zoneToCart" class="btn" data-open-cart hidden>Вернуться в корзину →</button>
+    </div>
   </div>
  </section>
+ <section class="wrap kitchen" id="about">
+  <p class="eyebrow">О YEMEK</p><h2>Что такое тёмная кухня?</h2>
+  <div class="stories">
+   <article><span>01</span><h3>Только доставка</h3><p>У нас нет зала и самовывоза. На кухне у Киевской готовим для тех, кто накрывает стол дома или обедает в офисе.</p></article>
+   <article><span>02</span><h3>Готовим под заказ</h3><p>Когда получаем заказ, растягиваем тесто для пиде, добавляем начинку и отправляем в печь. Пока подрумяниваются бортики, нарезаем овощи для эзме.</p></article>
+   <article><span>03</span><h3>Упаковываем отдельно</h3><p>Горячее укладываем в термоконтейнеры. Мезе и соусы закрываем крышками. Лаваш и приборы кладём отдельно, чтобы хлеб остался сухим.</p></article>
+  </div>
+  <div class="street" aria-hidden="true"></div>
+  <h2>Мы на площадках</h2>
+  <ul class="networks"><li>Яндекс Еда</li><li>Яндекс Карты</li><li>2ГИС</li><li>ВКонтакте</li><li>Telegram</li></ul>
+ </section>
+ <div class="harbour" aria-hidden="true"></div>
 </main>
 <a class="back-top" aria-label="Вернуться наверх" href="#top" hidden><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
 <footer class="wrap footer">
+ <button class="link" data-wish>Пожелания по меню ↗</button>
  <a href="#top" class="logo" aria-label="YEMEK, на главную"><img src="assets/tulip.svg" width="38" height="44" alt=""><b>YEMEK</b></a><span>Турецкая, восточная и европейская кухня</span>
  <a href="policy.html">Условия демо</a><a href="credits.html">Иллюстрации</a><a href="#top">Наверх ↑</a>
- <p>Демо-версия YEMEK · Заказы и оплата отключены. Цены, блюда и условия доставки приведены для примера.</p>
+ <p>Скоро открытие YEMEK. Заказы и оплата пока недоступны. Цены, блюда и условия доставки приведены для примера.</p>
 </footer>
 <dialog id="detail" aria-labelledby="dtTitle"><button type="button" class="x" data-dismiss aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><div id="detailContent"></div></dialog>
 <template id="navigation"><div class="panel"><h2 id="dtTitle">YEMEK</h2><nav><a href="#menu" data-reset>Меню</a><a href="#promo">Акции</a><button data-feature="party">Кейтеринг</button><a href="#delivery">Доставка</a><button data-feature="builder">Собрать пиде</button></nav><p>Москва · Ежедневно с 8:00 до 23:00</p><p>Демо-версия без отправки заказов</p></div></template>
 <!-- Корзина -->
-
 <dialog class="drawer" id="drawer" aria-label="Корзина">
   <header><h3>Корзина</h3><button type="button" class="x" data-dismiss aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
   <div class="lines" id="cartLines"></div>
   <div class="summary" id="cartSummary"></div>
 </dialog>
-
 <!-- Оформление заказа -->
 <dialog class="modal" id="checkout" aria-labelledby="coTitle">
   <div class="sheet" id="sheet">
@@ -133,7 +172,6 @@
       <div class="close-row"><button type="button" class="x" data-dismiss aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
       <h3 id="coTitle">Оформление заказа</h3>
       <p class="sub" id="coNote">Проверка заказа без отправки и списаний. Используйте вымышленные данные.</p><button id="sample" type="button" class="link">Заполнить пример</button>
-
       <fieldset>
         <legend>Контакты</legend>
         <div class="fields">
@@ -142,7 +180,6 @@
           <div class="f full"><label for="fEmail">Почта для чека <span style="font-weight:500">(необязательно)</span></label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="mail@example.com"><span class="err">Проверьте почту</span></div>
         </div>
       </fieldset>
-
       <fieldset>
         <legend>Адрес</legend>
         <div class="fields">
@@ -151,10 +188,9 @@
           <div class="f one"><label for="fEntr">Подъезд</label><input id="fEntr" name="entrance" inputmode="numeric"></div>
           <div class="f one"><label for="fFloor">Этаж</label><input id="fFloor" name="floor" inputmode="numeric"></div>
           <div class="f one"><label for="fCode">Домофон</label><input id="fCode" name="code"></div>
-          <p class="hint">Радиус 3 км от ТЦ «Европейский». Адрес из формы автоматически не проверяется.</p>
+          <p class="hint">Доставка рассчитана по выбранной точке на карте. Адрес автоматически не проверяется.</p>
         </div>
       </fieldset>
-
       <fieldset>
         <legend>Когда привезти</legend>
         <div class="choices two">
@@ -167,7 +203,6 @@
           <div class="f full"><label for="fComment">Комментарий</label><textarea id="fComment" name="comment" rows="2" placeholder="Например, позвонить за 5 минут"></textarea></div>
         </div>
       </fieldset>
-
       <fieldset>
         <legend>Оплата</legend>
         <div class="choices">
@@ -176,7 +211,6 @@
           <label class="choice"><input type="radio" name="pay" value="sbp"><span>СБП<small>По QR или в приложении банка</small></span></label>
         </div>
       </fieldset>
-
       <div class="sr" aria-hidden="true"><label>Не заполняйте <input name="hp" tabindex="-1" autocomplete="off"></label></div>
       <label class="consent" id="consentRow"><input type="checkbox" id="fConsent" required><span><span id="demoConsent">Понимаю, что это <a href="policy.html" target="_blank" rel="noopener">демо</a>. Заказ не будет отправлен, деньги не спишутся.</span></span></label>
     </form>
@@ -193,8 +227,9 @@
   </div>
 </dialog>
 <div class="mbar"><button type="button" data-open-cart><span>Корзина · <span data-cart-count>0</span></span><span data-cart-sum></span></button></div>
-
 <div class="sr" id="announce" aria-live="polite"></div>
-<script src="assets/app.js?v=emek4"></script>
-<script src="assets/motion.js?v=emek4"></script>
+<script src="assets/city.js?v=winter12"></script>
+<script src="assets/app.js?v=winter12"></script>
+<script src="assets/motion.js?v=winter12"></script>
+<script src="assets/wish.js?v=winter12"></script>
 </body></html>
