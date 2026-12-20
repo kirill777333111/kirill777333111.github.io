@@ -67,15 +67,6 @@ dialog::backdrop{background:#000b19da}
 #trialPrice{display:block;margin:18px 0;font:750 27px var(--head)}
 #trial .link{display:flex;margin:14px auto 0;justify-content:center}
 #trial h2{padding:0}
-.street{height:clamp(88px,8.5vw,118px);background:repeating-linear-gradient(90deg,#bacfd952 0 20px,transparent 20px 44px) 0 center/100% 1px no-repeat,linear-gradient(transparent 8%,#132e45aa 9%,#102b44cc 89%,transparent 90%)}
-.street .trip{bottom:22%;height:68%}
-.street .trip.backwards{bottom:3%;height:64%}
-.street .trip .actor{position:relative;display:block;height:100%;aspect-ratio:1;background-size:200% 200%;background-repeat:no-repeat;filter:drop-shadow(0 6px 3px #01091583)}
-.street .backwards .actor{transform:scaleX(-1)}
-.actor.walk{animation:pace .36s ease-in-out infinite alternate}
-@keyframes pace{to{translate:0 -2px;rotate:-2deg}}
-.actor.robot:after{content:'';position:absolute;top:19%;left:31%;width:7%;aspect-ratio:1;border-radius:50%;background:#ff1c13;box-shadow:0 0 6px 3px #ff251f;animation:blink 1.15s ease-in-out infinite}
-.street .cross{left:66%;height:90%}
 @media(min-width:681px) and (min-height:480px){.dish-view{height:min(448px,calc(100dvh - 34px))}.dish-info{justify-content:space-between;padding-top:52px}.shot .dish-photo{height:auto;min-width:0;width:100%}.shot{background:#05172b}.dish-info .btn{margin-top:auto}}
 @media(max-width:850px){
  #checkout .sheet{display:block;background:var(--card)}
@@ -94,9 +85,6 @@ dialog::backdrop{background:#000b19da}
  .opening{padding-inline:13%;min-height:97px;background-size:100% 100%}
  .opening span{font-size:clamp(10px,2.88vw,14px)}
  .opening b{font-size:11px}
- .street{height:84px}
- .street .trip{height:64%}
- .street .cross{height:75%}
  .shortcuts button{font-size:13px}
  .card .weight{font-size:12px;line-height:1.55}
  .macros dd{font-size:14px}
@@ -155,3 +143,36 @@ dialog::backdrop{background:#000b19da}
 #fullZone{display:inline-flex;margin-right:15px;vertical-align:middle}
 #zoneToCart{vertical-align:middle}
 @media(max-width:470px){#zoneToCart{width:100%;font-size:14px}}
+/* Две полосы с отдельными траекториями и мягким светом на асфальте */
+.street{position:relative;isolation:isolate;overflow:hidden;pointer-events:none;
+ height:clamp(124px,10.7vw,154px);margin:14px auto 28px;
+ background:linear-gradient(180deg,transparent 1%,#112a415e 8%,#0d283e 42%,#0c2438 54%,#142f45 94%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}
+.street:before,.street:after{content:'';position:absolute;pointer-events:none;left:0;right:0}
+.street:before{top:50%;height:2px;background:repeating-linear-gradient(90deg,#c1d5e269 0 17px,transparent 17px 39px)}
+.street:after{inset:5px 0;border-block:1px solid #b9d6f12b}
+.street.junction:after{background:repeating-linear-gradient(180deg,#cde0f125 0 8px,transparent 8px 14px) 57% center/32px 88% no-repeat}
+.street+.menu-cat{margin-top:0;padding-top:12px}
+.street .road-user{position:absolute;left:0;z-index:2;will-change:transform;pointer-events:none}
+.road-user:before{content:'';position:absolute;inset:83% 18% 0;border-radius:100%;background:radial-gradient(closest-side,#00101fd1,transparent)}
+.road-user:is(.moped,.bike,.van):before{inset:73% 4% 5%}
+.road-user .actor{position:absolute;inset:0;background-size:400% 400%;background-repeat:no-repeat;filter:drop-shadow(1px 3px 2px #00102bb3)}
+.road-user.track-0 .actor{transform:scaleX(-1)}
+.road-user.rover .actor:after{content:'';position:absolute;top:8%;left:28%;width:7%;aspect-ratio:1;border-radius:50%;background:#ff3616;box-shadow:0 0 6px 2px #ff4516;animation:beacon 1.24s infinite ease-in-out}
+@keyframes beacon{0%,30%,100%{opacity:.16}12%,49%{opacity:1}55%{opacity:.22}}
+.street .road-user:is(.moped,.van) .actor:after{content:'';position:absolute;left:86%;top:32%;width:84%;height:45%;background:radial-gradient(ellipse at 0% 50%,#ffe4a935,transparent 70%);clip-path:polygon(0 41%,100% 0,100% 100%,0 60%)}
+.street .moped .actor:after{left:73%;top:22%;width:60%}
+.signal{position:absolute;z-index:3;top:50%;left:57%;transform:translate(-50%,-50%);background:#051322;box-shadow:0 0 0 1px #87a7be8c,0 3px 5px #011525;display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px}
+.signal i{width:7px;aspect-ratio:1;border-radius:50%;background:#334352}
+.signal[data-state=go] i:last-child{background:#77ffb4;box-shadow:0 0 7px #43ff83bd}
+.signal[data-state=stop] i:first-child{background:#ff4c34;box-shadow:0 0 7px #ff4d24}
+.signal[data-state=amber] i:nth-child(2){background:#ffc25b;box-shadow:0 0 6px #ff9f3c}
+.harbour{position:relative;pointer-events:none;overflow:hidden;isolation:isolate;
+ height:clamp(242px,33.333vw,680px);
+ background:linear-gradient(180deg,var(--bg),transparent 25%,transparent 80%,#000c1c55),url(delivery/bosphorus.webp) center 66.66%/cover}
+.harbour canvas{position:absolute;inset:45% 0 0;width:100%;height:55%}
+.harbour:after{content:'';position:absolute;inset:94% 0 0;background:linear-gradient(transparent,var(--bg))}
+@media(max-width:700px){.street{margin:6px auto 16px;height:118px}
+.harbour{height:clamp(224px,53vw,288px)}}
+@media(min-width:2040px){.harbour{background-size:100% 100%}}
+.resting *,.resting .actor:after,.still .actor:after{animation-play-state:paused!important}
