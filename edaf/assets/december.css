@@ -155,13 +155,14 @@ dialog::backdrop{background:#000b19da}
 .street+.menu-cat{margin-top:0;padding-top:12px}
 .street .road-user{position:absolute;left:0;z-index:2;will-change:transform;pointer-events:none}
 .road-user:before{content:'';position:absolute;inset:83% 18% 0;border-radius:100%;background:radial-gradient(closest-side,#00101fd1,transparent)}
-.road-user:is(.moped,.bike,.van):before{inset:73% 4% 5%}
+.road-user:is(.moped,.bike):before{inset:77% 4% 7%}
+.road-user.van:before{inset:72% 4% 15%}
 .road-user .actor{position:absolute;inset:0;background-size:400% 400%;background-repeat:no-repeat;filter:drop-shadow(1px 3px 2px #00102bb3)}
 .road-user.track-0 .actor{transform:scaleX(-1)}
-.road-user.rover .actor:after{content:'';position:absolute;top:8%;left:28%;width:7%;aspect-ratio:1;border-radius:50%;background:#ff3616;box-shadow:0 0 6px 2px #ff4516;animation:beacon 1.24s infinite ease-in-out}
+.road-user.rover .actor:after{content:'';position:absolute;top:8%;left:23.5%;width:7%;aspect-ratio:1;border-radius:50%;background:#ff3616;box-shadow:0 0 6px 2px #ff4516;animation:beacon 1.24s infinite ease-in-out}
 @keyframes beacon{0%,30%,100%{opacity:.16}12%,49%{opacity:1}55%{opacity:.22}}
-.street .road-user:is(.moped,.van) .actor:after{content:'';position:absolute;left:86%;top:32%;width:84%;height:45%;background:radial-gradient(ellipse at 0% 50%,#ffe4a935,transparent 70%);clip-path:polygon(0 41%,100% 0,100% 100%,0 60%)}
-.street .moped .actor:after{left:73%;top:22%;width:60%}
+.street .road-user:is(.moped,.van) .actor:after{content:'';position:absolute;left:91%;top:37%;width:84%;height:45%;background:radial-gradient(ellipse at 0% 50%,#ffe4a935,transparent 70%);clip-path:polygon(0 41%,100% 0,100% 100%,0 60%)}
+.street .moped .actor:after{left:77%;top:28%;width:60%}
 .signal{position:absolute;z-index:3;top:50%;left:57%;transform:translate(-50%,-50%);background:#051322;box-shadow:0 0 0 1px #87a7be8c,0 3px 5px #011525;display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px}
 .signal i{width:7px;aspect-ratio:1;border-radius:50%;background:#334352}
 .signal[data-state=go] i:last-child{background:#77ffb4;box-shadow:0 0 7px #43ff83bd}

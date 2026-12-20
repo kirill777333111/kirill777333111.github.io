@@ -7,8 +7,8 @@
   const profiles={
     // Скорость в м/с, размер ортографического кадра и пройденный путь за цикл.
     step:[1.46,2.06,1.4],coat:[1.54,2.06,1.4],friends:[1.23,2.51,1.4],
-    bike:[4.55,2.23,4.36],moped:[6.5,2.17,6.74],
-    van:[7.1,4.42,2.3],rover:[1.18,1.89,1.12]
+    bike:[4.55,2.23,4*Math.PI*.347],moped:[6.5,2.17,2*Math.PI*.268],
+    van:[7.1,4.42,2*Math.PI*.356],rover:[1.18,1.89,2*Math.PI*.177]
   };
   const views=[
     ['bike','step',.23,.74],['coat','van',.79,.27],
@@ -68,7 +68,7 @@
       trip.className='trip road-user track-'+lane+' '+kind;
       trip.dataset.vehicle=kind;
       actor.className='actor';
-      actor.style.backgroundImage='url('+base+'move-'+kind+'.webp)';
+      actor.style.backgroundImage='url('+base+'move-'+kind+'.webp?v=parallel1)';
       trip.append(actor);
       el.appendChild(trip);
       const [mps,metres,cycle]=profiles[kind];
