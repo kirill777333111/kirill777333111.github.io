@@ -16,9 +16,10 @@
 <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/delivery/kebab.webp" as="image">
-<link rel="stylesheet" href="assets/style.css?v=winter12">
-<link rel="stylesheet" href="assets/motion.css?v=winter12">
-<link rel="stylesheet" href="assets/winter.css?v=winter12">
+<link rel="stylesheet" href="assets/style.css?v=dec20">
+<link rel="stylesheet" href="assets/motion.css?v=dec20">
+<link rel="stylesheet" href="assets/winter.css?v=dec20">
+<link rel="stylesheet" href="assets/december.css?v=dec20">
 </head>
 <body id="top">
 <div class="light-pools" aria-hidden="true"></div>
@@ -69,6 +70,7 @@
         <h1 id="heroName"><span>Адана-кебаб</span> <em>с булгуром</em></h1>
         <p id="heroText">Сочная баранина с острым перцем, печёные томаты, булгур и тёплый лаваш.</p>
       </div>
+      <a class="radius-copy" href="#delivery"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>От 2 000 ₽ · до 1 км бесплатно</span></a>
       <div class="hero-actions"><span id="heroBuy"></span><a href="#menu" class="view-menu" data-reset>Всё меню <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
       <div class="transport">
         <button data-step="-1" aria-label="Предыдущее блюдо"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
@@ -114,6 +116,7 @@
     <div id="searchBar" hidden><input type="search" id="q" placeholder="Найти блюдо или ингредиент" aria-label="Найти блюдо или ингредиент"><button id="searchClear" class="round" aria-label="Закрыть поиск"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
    </div>
   </div>
+  <div class="wrap shortcuts"><button id="lightMeals" aria-pressed="false">До 500 ккал</button><button id="noMeat" aria-pressed="false">Без мяса</button><button hidden id="repeatOrder">Повторить заказ</button><span>КБЖУ указаны примерно на порцию</span></div>
   <div class="wrap" id="menuRoot"><p class="loading">Загружаем меню…</p></div>
  </div>
  <div class="wrap"><div class="street" aria-hidden="true"></div></div>
@@ -122,18 +125,18 @@
    <p class="eyebrow">Москва · м. Киевская</p>
    <h2>Доставка</h2>
    <p>Планируем доставлять ежедневно с 8:00 до 23:00. Заказ от 2 000 ₽. Расстояние считаем по прямой от ТЦ «Европейский».</p>
-   <dl class="fares"><div><dt>До 1,5 км</dt><dd>Бесплатно</dd></div><div><dt>Свыше 1,5 до 3 км</dt><dd>249 ₽</dd></div><div><dt>Свыше 3 до 5 км</dt><dd>549 ₽</dd></div><div><dt>Дальше 5 км</dt><dd>Уточните у нас</dd></div></dl>
+   <dl class="fares"><div><dt>До 1 км</dt><dd>Бесплатно</dd></div><div><dt>Свыше 1 до 3 км</dt><dd>249 ₽</dd></div><div><dt>Свыше 3 до 5 км</dt><dd>549 ₽</dd></div><div><dt>Дальше 5 км</dt><dd>Уточните у нас</dd></div></dl>
    <a class="link" href="https://yandex.ru/maps/?ll=37.56617%2C55.74456&amp;z=13&amp;pt=37.56617%2C55.74456" target="_blank" rel="noopener noreferrer">Открыть на Яндекс Картах ↗</a>
   </div>
   <div class="zone">
-    <p id="mapHelp" tabindex="-1">Нажмите на карту или выберите ориентир</p>
+    <p id="mapHelp" tabindex="-1">Коснитесь карты или выберите место. Покажем расстояние и стоимость доставки.</p>
     <div id="map" role="group" aria-label="Зоны доставки от ТЦ Европейский">
       <img src="https://static-maps.yandex.ru/1.x/?ll=37.56617,55.74456&amp;z=12&amp;size=650,450&amp;l=map&amp;lang=ru_RU" id="zonePic" loading="lazy" width="650" height="450" alt="Район Киевского вокзала в Москве">
       <svg viewBox="0 0 650 450" id="zoneRings" aria-hidden="true"></svg>
       <span id="pin" hidden></span>
     </div>
     <div class="map-note"><div role="status"><b id="zoneText">Сколько стоит доставка до вас?</b><small id="zoneDistance"></small></div>
-      <div id="places"></div><button id="zoneToCart" class="btn" data-open-cart hidden>Вернуться в корзину →</button>
+      <div id="places"></div><button id="fullZone" class="link" hidden>Сбросить точку</button><button id="zoneToCart" class="btn" data-open-cart hidden>Вернуться в корзину →</button>
     </div>
   </div>
  </section>
@@ -155,6 +158,7 @@
  <button class="link" data-wish>Пожелания по меню ↗</button>
  <a href="#top" class="logo" aria-label="YEMEK, на главную"><img src="assets/tulip.svg" width="38" height="44" alt=""><b>YEMEK</b></a><span>Турецкая, восточная и европейская кухня</span>
  <a href="policy.html">Условия демо</a><a href="credits.html">Иллюстрации</a><a href="#top">Наверх ↑</a>
+ <a class="radius-foot" href="#delivery">От 2 000 ₽ · до 1 км бесплатно</a>
  <p>Скоро открытие YEMEK. Заказы и оплата пока недоступны. Цены, блюда и условия доставки приведены для примера.</p>
 </footer>
 <dialog id="detail" aria-labelledby="dtTitle"><button type="button" class="x" data-dismiss aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><div id="detailContent"></div></dialog>
@@ -167,11 +171,11 @@
 </dialog>
 <!-- Оформление заказа -->
 <dialog class="modal" id="checkout" aria-labelledby="coTitle">
+  <header class="co-head"><h3 id="coTitle">Оформление заказа</h3><button type="button" class="x" data-dismiss aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
   <div class="sheet" id="sheet">
     <form id="coForm" novalidate method="dialog">
-      <div class="close-row"><button type="button" class="x" data-dismiss aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-      <h3 id="coTitle">Оформление заказа</h3>
-      <p class="sub" id="coNote">Проверка заказа без отправки и списаний. Используйте вымышленные данные.</p><button id="sample" type="button" class="link">Заполнить пример</button>
+
+      <p class="sub" id="coNote">Демо без списаний. Используйте пример вместо личных данных.</p><button id="sample" type="button" class="link">Заполнить пример →</button>
       <fieldset>
         <legend>Контакты</legend>
         <div class="fields">
@@ -204,7 +208,7 @@
         </div>
       </fieldset>
       <fieldset>
-        <legend>Оплата</legend>
+        <legend>Способ оплаты</legend>
         <div class="choices">
           <label class="choice"><input type="radio" name="pay" value="yapay" checked><span>Яндекс Пэй<small>Онлайн</small></span></label>
           <label class="choice"><input type="radio" name="pay" value="card"><span>Картой онлайн<small>Мир, Visa, Mastercard</small></span></label>
@@ -220,16 +224,26 @@
       <div class="row" style="margin-top:12px"><span>Товары</span><span id="coGoods"></span></div>
       <div class="row"><span>Доставка</span><span id="coDelivery"></span></div>
       <div class="row total"><span>Итого</span><span id="coTotal"></span></div>
+      </div>
+  </div>
+  <div class="co-pay">
+      <div><strong id="coMethod">Яндекс Пэй</strong><p class="secure">Демо · Без списания</p></div>
       <button class="btn btn-red" type="submit" form="coForm" id="payBtn">Оплатить</button>
       <p class="pay-err" id="payErr" role="alert"></p>
-      <p class="secure">Демо · Ничего не спишется</p>
-    </div>
   </div>
 </dialog>
+<dialog id="trial" aria-labelledby="trialTitle"><div class="panel">
+  <p class="eyebrow">Демо · Без списания</p>
+  <h2 id="trialTitle"></h2>
+  <strong id="trialPrice"></strong>
+  <p id="trialNote"></p>
+  <button type="button" class="btn" id="trialConfirm">Подтвердить в демо</button>
+  <button type="button" class="link" id="trialBack">Вернуться к заказу</button>
+</div></dialog>
 <div class="mbar"><button type="button" data-open-cart><span>Корзина · <span data-cart-count>0</span></span><span data-cart-sum></span></button></div>
 <div class="sr" id="announce" aria-live="polite"></div>
-<script src="assets/city.js?v=winter12"></script>
-<script src="assets/app.js?v=winter12"></script>
-<script src="assets/motion.js?v=winter12"></script>
-<script src="assets/wish.js?v=winter12"></script>
+<script src="assets/city.js?v=dec20"></script>
+<script src="assets/app.js?v=dec20"></script>
+<script src="assets/motion.js?v=dec20"></script>
+<script src="assets/wish.js?v=dec20"></script>
 </body></html>

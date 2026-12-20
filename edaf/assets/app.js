@@ -9,7 +9,7 @@
     root.innerHTML='<p class="loading" role="status">Загружаем меню…</p>';
     for(let n=0;n<2;n++){
       try{
-        const r=await fetch('assets/menu.json?v=winter12',{cache:'no-cache'});
+        const r=await fetch('assets/menu.json?v=dec20',{cache:'no-cache'});
         if(!r.ok)throw new Error('HTTP '+r.status);
         const data=await r.json();
         if(!data.settings||!Array.isArray(data.items)||!Array.isArray(data.categories))throw new Error('menu');
@@ -33,6 +33,17 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+  const config=DATA.content||{};
+  for(const [key,selector] of Object.entries({announcement:'.opening span',slogan:'.radius-copy span,.radius-foot',offers:'.offers-title',kitchenTitle:'#about h2:first-of-type',delivery:'#delivery .terms h2+p'})){
+    if(config[key])$$(selector).forEach(node=>node.textContent=config[key]);
+  }
+  $$('.stories article p').forEach((el,j)=>{if(config['story'+j])el.textContent=config['story'+j]});
+  const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1});
+  function nutrition(i){
+    const n=i.nutrition;
+    if(!n)return '';
+    return '<div class="macros"><small>'+(i.id==='kahvalti'?'На весь завтрак':'На порцию')+' · ориентировочно</small><dl>'+[['ккал',n.k],['Белки',n.p],['Жиры',n.f],['Углеводы',n.c]].map(([label,v])=>'<div><dt>'+label+'</dt><dd>'+fmt(v)+(label==='ккал'?'':' г')+'</dd></div>').join('')+'</dl></div>';
+  }
   const KEY = 'emek-cart-v2';
 
   /* ---------- Время по Москве ---------- */
@@ -79,6 +90,8 @@
   const dishes=ITEMS.filter(i=>!i.custom);
   const icon=name=>`<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   function photo(i){
+    if(i.image && /^assets\/uploads\/[a-f0-9]{32}\.(webp|jpg|png)$/.test(i.image))
+      return '<span class="dish-photo custom-shot" aria-hidden="true" style="background-image:url('+i.image+');background-position:center;background-size:cover"></span>';
     const n=i.photo, cake=n>=36, url=cake?'cakes':'menu'+Math.floor(n/6);
     const x=cake?n%2*100:n%3*50, y=cake?(n>=38?100:0):(n%6>=3?100:0);
     return `<span class="dish-photo" aria-hidden="true" style="background-image:url(assets/delivery/${url}.webp);background-position:${x}% ${y}%;${cake?'background-size:200% 200%':''}"></span>`;
@@ -110,7 +123,7 @@
        <button class="save" data-save="${i.id}" aria-label="В избранное · ${i.name}" aria-pressed="${favs.has(i.id)}">${icon('heart')}</button>
        <div class="body">
         <h3><button data-dish="${i.id}">${i.name}</button></h3>
-        <p class="weight">${i.weight}</p>
+        <p class="weight">${i.weight} <span>· ≈ ${i.nutrition.k} ккал</span></p>
         <div class="buy"><span class="price">${rub(i.price)} ${i.old?`<s>${rub(i.old)}</s>`:''}</span><span data-buy="${i.id}">${buyControl(i.id)}</span></div>
        </div>
     </article>`;
@@ -118,7 +131,11 @@
   function renderMenu(){
     let html='';
     const query=$('#q').value.trim().toLowerCase().replace(/ё/g,'е');
-    if(mode==='favs'){
+    if(mode==='lightMeals'||mode==='noMeat'){
+      const light=mode==='lightMeals';
+      const filtered=dishes.filter(i=>light?i.nutrition.k<=500:i.badges?.includes('veg'));
+      html=section('favs',light?'До 500 ккал':'Без мяса',filtered);
+    }else if(mode==='favs'){
       const chosen=dishes.filter(i=>favs.has(i.id));
       html=section('favs','Избранное',chosen,chosen.length?'':'Нажмите на сердце рядом с блюдом, чтобы сохранить его здесь.');
     }else if(mode==='search'&&query){
@@ -128,6 +145,7 @@
       html=section('choice','Выбор кухни',['adana','pide','meze','baklava'].map(id=>byId[id]));
       html+=CATS.map(c=>(['meze','lunch','dessert'].includes(c.id)?'<div class="street" aria-hidden="true"></div>':'')+section(c.id,c.name,dishes.filter(i=>i.cat===c.id),c.note)).join('');
     }
+    for(const id of ['lightMeals','noMeat'])$('#'+id).setAttribute('aria-pressed',mode===id);
     $('#menuRoot').innerHTML=html;
     document.dispatchEvent(new Event('menuready'));
     $('#catNav').hidden=mode==='search';
@@ -143,6 +161,21 @@
     if(scroll)$('#menu').scrollIntoView({behavior:reduce()?'instant':'smooth'});
     if(next==='search')$('#q').focus({preventScroll:true});
   }
+  for(const id of ['lightMeals','noMeat'])$('#'+id).onclick=()=>switchMode(mode===id?'all':id);
+  const repeatKey='yemek-last-items';
+  function previous(){
+    try{
+       const saved=JSON.parse(localStorage.getItem(repeatKey));
+       return Object.fromEntries(ITEMS.filter(i=>Number.isInteger(saved?.[i.id])&&saved[i.id]>0&&saved[i.id]<=50).map(i=>[i.id,saved[i.id]]));
+    }catch{return {}}
+  }
+  $('#repeatOrder').hidden=!Object.keys(previous()).length;
+  $('#repeatOrder').onclick=()=>{
+    const last=previous();
+    if(!Object.keys(last).length)return;
+    if(Object.keys(cart).length&&!confirm('Заменить текущую корзину блюдами из прошлого заказа?'))return;
+    cart=last;save();refresh();popup(drawer);
+  };
   function syncCategory(){
     if(mode==='search')return;
     const edge=$('.ribbon').getBoundingClientRect().bottom+52;
@@ -203,7 +236,7 @@
     $('#special').textContent=tag;
     $('#heroName span').textContent=title;
     $('#heroName em').textContent=accent;
-    $('#heroText').textContent=desc;
+    $('#heroText').textContent=config['slide'+slide]||desc;
     $('#heroWeight').textContent=byId[id].weight;
     $('#heroBuy').dataset.buy=id;
     $('#heroBuy').innerHTML=buyControl(id,true);
@@ -227,7 +260,7 @@
   });
   function details(id){
     const i=byId[id];
-    $('#detailContent').innerHTML=`<div class="dish-view"><div class="shot">${photo(i)}</div><div class="dish-info"><div class="dish-about"><h2 id="dtTitle">${i.name}</h2><p>${i.desc}</p><small>${i.weight}</small>
+    $('#detailContent').innerHTML=`<div class="dish-view"><div class="shot">${photo(i)}</div><div class="dish-info"><div class="dish-about"><h2 id="dtTitle">${i.name}</h2><p>${i.desc}</p><small>${i.weight}</small>${nutrition(i)}
     ${id.startsWith('pide')?`<button class="link" data-feature="builder" data-base="${id}">Выбрать добавки ${icon('next')}</button>`:''}
     </div><button class="btn full" data-add="${id}" data-return>В корзину · ${rub(i.price)}</button></div></div>`;
     popup(detail);
@@ -237,12 +270,13 @@
       <p>Выберите основу и добавки</p>
       <div class="bases">${['pide','pide_kasar'].map(id=>`<label><input type="radio" name="base" value="${id}" ${base===id?'checked':''}><span>${photo(byId[id])}<b>${id==='pide'?'С говядиной':'С сыром и яйцом'}</b><small>${rub(byId[id].price)}</small></span></label>`).join('')}</div>
       <div class="ingredients">${DATA.fills.map((o,k)=>`<label><input type="checkbox" value="${1<<k}">${o.name}<small>+${o.g} г</small><b>+${rub(o.price)}</b></label>`).join('')}</div>
-      <div class="sticky-buy"><button class="btn full" id="combo" data-return></button></div></div>`;
+      <div id="comboNutrition"></div><div class="sticky-buy"><button class="btn full" id="combo" data-return></button></div></div>`;
     function update(){
       const bits=$$('.ingredients :checked').reduce((s,c)=>s+Number(c.value),0);
       const id=$('.bases :checked').value+(bits?'-'+bits:'');
       const i=byId[id];
       if(!reduce()&&$('#combo').dataset.add)$('#combo').animate([{scale:'.97'},{scale:'1'}],{duration:280,easing:'ease-out'});
+      $('#comboNutrition').innerHTML=nutrition(i);
       $('#combo').dataset.add=id;
       $('#combo').textContent=`В корзину · ${i.weight} · ${rub(i.price)}`;
     }
@@ -305,9 +339,17 @@
       pin.style.background=colours[idx];
       if(!reduce())pin.animate([{scale:'.35',opacity:0},{scale:'1.38',opacity:1,offset:.55},{scale:'1'}],{duration:480,easing:'ease-out'});
       $('#zoneText').textContent=names[idx];
+      $('#fullZone').hidden=false;
+      $$('.fares div').forEach((el,k)=>el.classList.toggle('in-zone',k===idx));
       $('#zoneDistance').textContent=(title?title+' · ':'')+'≈ '+km.toFixed(2).replace('.',',')+' км от ТЦ «Европейский»';
       refresh();
     }
+    $('#fullZone').onclick=()=>{
+      zone=null;pin.hidden=true;clear();
+      $('#zoneText').textContent='Выберите точку доставки';
+      $('#zoneDistance').textContent='';$('#fullZone').hidden=true;
+      $$('.fares div').forEach(row=>row.classList.remove('in-zone'));refresh();
+    };
     const coords=[
       ['Москва-Сити',37.5394,55.7498],['ТЦ «Европейский»',37.56617,55.74456],
       ['Памятник Кутузову',37.52427,55.73857],['Кремль',37.6176,55.7517],['МИД России',37.5844,55.7462]
@@ -367,16 +409,18 @@
     const meter = left > 0
       ? `<div class="meter"><p>До минимального заказа — ${rub(left)}</p><div class="bar"><i style="width:${Math.min(100, t.goods / S.minOrder * 100)}%"></i></div></div>`
       : '';
+    const topup = left>0?dishes.filter(i=>i.price>=left&&i.price<=left+240&&!cart[i.id]).sort((a,b)=>a.price-b.price)[0]:null;
     const action = `<button class="link choose-zone" data-zone>${zone?'Изменить точку':'Выбрать точку на карте'} →</button>`;
 
 
     $('#cartSummary').innerHTML = `${meter}
+      ${topup?`<button class="topup" type="button" data-add="${topup.id}">+ ${topup.name} · ${rub(topup.price)}</button>`:''}
       <div class="row"><span>Товары, ${t.count} шт.</span><span>${rub(t.goods)}</span></div>
       <div class="row"><span>Доставка</span><span>${t.delivery===null?(zone?'По согласованию':'По карте'):(t.delivery?rub(t.delivery):'бесплатно')}</span></div>
       ${zone?.fee===null?'<p class="outside">'+zone.message+'</p>':''}
       ${action}
       <div class="row total"><span>${t.delivery===null?'Без доставки':'Итого'}</span><span>${rub(t.total??t.goods)}</span></div>
-      <button class="btn btn-red" type="button" id="toCheckout" ${t.canOrder ? '' : 'disabled'}>Проверить заказ</button>`;
+      <button class="btn btn-red" type="button" id="toCheckout" ${t.canOrder ? '' : 'disabled'}>К оформлению</button>`;
   }
 
   /* ---------- Оформление ---------- */
@@ -390,6 +434,31 @@
     return out;
   }
 
+  const methods={
+    yapay:['Яндекс Пэй','В реальном заказе откроется Яндекс Пэй. Для теста достаточно подтвердить сумму.'],
+    card:['Картой онлайн','В реальном заказе данные карты вводятся на странице банка. Здесь реквизиты не нужны.'],
+    sbp:['СБП','В реальном заказе откроется приложение банка или появится QR-код. Здесь перевод не выполняется.']
+  };
+  const method=()=>$('input[name=pay]:checked').value;
+  const syncPayment=()=>{$('#coMethod').textContent=methods[method()][0]};
+  $$('input[name=pay]').forEach(input=>input.onchange=syncPayment);
+  const trial=$('#trial');
+  function backToForm(){
+     const y=$('#sheet').scrollTop;popup(checkout);$('#sheet').scrollTop=y;
+     $('#payBtn').focus({preventScroll:true});
+  }
+  $('#trialBack').onclick=backToForm;
+  trial.addEventListener('cancel',e=>{e.preventDefault();backToForm()});
+  function demoPayment(t,when){
+    const [label,note]=methods[method()];
+    $('#trialTitle').textContent=label;
+    $('#trialNote').textContent=note;
+    $('#trialPrice').textContent=rub(t.total);
+    $('#trialConfirm').onclick=()=>{
+      if(trial.open)showDone('E-'+(1000+Math.floor(Math.random()*9000)),t,when,'demo');
+    };
+    popup(trial);
+  }
   function openCheckout() {
     const t = totals();
     if (!t.canOrder) return;
@@ -398,7 +467,8 @@
     $('#coGoods').textContent = rub(t.goods);
     $('#coDelivery').textContent = t.delivery ? rub(t.delivery) : 'бесплатно';
     $('#coTotal').textContent = rub(t.total);
-    $('#payBtn').textContent = (API?'Оплатить ':'Проверить заказ · ') + rub(t.total);
+    $('#payBtn').textContent = 'Оплатить · ' + rub(t.total);
+    syncPayment();$('#payErr').textContent='';
     updateHours();
     $('#whenAsap').disabled=false;
     $('#asapNote').textContent='В часы работы кухни';
@@ -408,7 +478,7 @@
       $('#asapNote').textContent = `Сейчас закрыто, откроемся в ${S.open}:00`;
     }
     syncWhen();
-    popup(checkout);
+    popup(checkout);$('#sheet').scrollTop=0;
   }
   function syncWhen() { $('#fSlot').disabled = $('#whenAsap').checked; }
 
@@ -447,11 +517,16 @@
     const consent = $('#fConsent').checked;
     $('#consentRow').classList.toggle('bad', !consent);
     if (!consent && ok) { $('#fConsent').focus(); ok = false; }
-    if (!ok) return;
+    $('#payErr').textContent=ok?'':'Проверьте выделенные поля и согласие.';
+    if (!ok) {
+      const bad=$('#coForm .bad');
+      if(bad)bad.scrollIntoView({block:'center',behavior:'instant'});
+      return;
+    }
 
     const t = totals();
     const when = $('#whenAsap').checked ? 'как можно скорее' : $('#fSlot').value.toLowerCase();
-    if (!API) return showDone('E-' + (1000 + Math.floor(Math.random() * 9000)), t, when, 'demo');
+    if (!API) return demoPayment(t,when);
 
     const f = $('#coForm');
     const v = n => (f.elements[n] ? f.elements[n].value : '');
@@ -478,11 +553,13 @@
 
   function showDone(num,t,when,kind){
     const demo=kind==='demo';
-    const title=demo?'Демо-заказ оформлен':`Заказ ${num} принят`;
+    const title=demo?'Тестовый заказ оформлен':`Заказ ${num} принят`;
     $('#detailContent').innerHTML=`<div class="panel done"><div class="ok">${icon('check')}</div><h2 id="dtTitle"></h2><p></p><p class="note"></p><button class="btn" data-dismiss>Вернуться в меню</button></div>`;
     $('#dtTitle').textContent=title;
     $('.done p').textContent=`${num} · ${rub(t.total)} · ${when}`;
     $('.done .note').textContent=demo?'Это демо-версия. Заказ не отправлен на кухню, деньги не списаны.':'Проверьте уведомления об оплате.';
+    if(demo)$('.done p').textContent+=' · '+methods[method()][0];
+    try{localStorage.setItem(repeatKey,JSON.stringify(cart));$('#repeatOrder').hidden=false}catch{}
     $('#coForm').reset();
     cart={};save();refresh();popup(detail);
   }
@@ -548,6 +625,7 @@
     if('openCart' in d)popup(drawer);
     if(t.id==='toCheckout')openCheckout();
     if(t.id==='sample'){
+      $('#payErr').textContent='';
       $('#fName').value='Пример';
       $('#fPhone').value='+7 (000) 000-00-00';
       $('#fStreet').value='Кутузовский проспект, 2/1';
@@ -570,7 +648,7 @@
   $('#coForm').addEventListener('submit',submit);
   $('#fPhone').addEventListener('input',phoneMask);
   $$('input[name="when"]').forEach(r=>r.addEventListener('change',syncWhen));
-  $$('#coForm input').forEach(i=>i.addEventListener('input',()=>{i.closest('.f')?.classList.remove('bad');i.removeAttribute('aria-invalid')}));
+  $$('#coForm input').forEach(i=>i.addEventListener('input',()=>{$('#payErr').textContent='';i.closest('.f')?.classList.remove('bad');i.removeAttribute('aria-invalid')}));
   $('#fConsent').addEventListener('change',()=>$('#consentRow').classList.remove('bad'));
   showSlide(0);renderMenu();refresh();initMap();handleReturn();
   if(location.hash.startsWith('#cat-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
